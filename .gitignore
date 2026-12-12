@@ -1,0 +1,21 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Local-only: the originals the build scripts read. Multi-gigabyte camera
+# and edit exports do not belong in a Pages repo - only the web-sized
+# output under assets/ does.
+/source/
+/originals/
+*.MOV
+*.MP4.orig
+
+# Scratch output
+*.log
+/tmp/

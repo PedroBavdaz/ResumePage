@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="hatch" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="22" height="22" fill="#2b2e32"/>
+      <rect width="11" height="22" fill="#34383d"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="#2b2e32"/>
+  <rect width="1600" height="1000" fill="url(#hatch)" opacity="0.55"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" fill="#99a0a7">
+    <text x="800" y="492" text-anchor="middle">background image</text>
+    <text x="800" y="530" text-anchor="middle" fill="#6f767d">swap me - see README</text>
+  </g>
+</svg>

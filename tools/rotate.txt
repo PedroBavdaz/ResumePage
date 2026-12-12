@@ -1,0 +1,17 @@
+# Films stored sideways: shot across the long edge but saved in a portrait
+# frame, with no rotation flag in the file for ffmpeg to read. Each line is
+#
+#     <filename fragment>   <ccw | cw | 180>
+#
+# matched against the source filename. Direction defaults to ccw.
+# Used by tools\build-videos.ps1. To check a guess before committing to a
+# full encode, render one frame and look at it:
+#
+#     ffmpeg -i SRC -ss 3 -vf "transpose=2,scale=480:-2" -frames:v 1 test.png
+#
+# transpose=2 is counter-clockwise, transpose=1 is clockwise.
+
+6e1b7639bf64417a9cf935c15fabad44   ccw
+a5df8969cfc24f0eaab3b97e0d838a9b   ccw
+ba89cf37a5f440dab6321a420e399979   ccw
+copy_8648B35C-F111-4355-8543-DFCF83602382   ccw

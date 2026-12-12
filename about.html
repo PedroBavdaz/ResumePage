@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About &mdash; Pedro Bavdaz</title>
+<meta name="description" content="A longer version: how Pedro Bavdaz got from taking things apart to building a STEM platform, and where the camera comes in.">
+<meta name="theme-color" content="#f2efe8">
+<script>var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.dataset.booted)d.classList.remove("js")},1200)</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/app.js" defer></script>
+</head>
+
+<body data-page="about">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Background photograph for this page. One <img>, so it gets srcset and a
+     phone downloads the small file. Swap the src for your own; README has the
+     full <picture> block with AVIF. Behind the glass sheet below. -->
+<div class="bg" aria-hidden="true">
+  <img src="assets/img/bg/placeholder.svg" alt="" decoding="async"
+       data-page-bg="about">
+</div>
+
+<div class="sheet">
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="mark" href="index.html">Pedro Bavdaz<span>&ensp;/&ensp;resume</span></a>
+    <nav class="nav" aria-label="Sections">
+      <div class="nav__item" data-behavior="menu">
+        <a data-nav="photography" href="photography.html">Photography</a>
+        <div class="nav__menu">
+          <a href="photography.html#street">Street</a>
+          <a href="photography.html#landscapes">Landscapes</a>
+          <a href="photography.html#motorsports">Motorsports</a>
+          <a href="photography.html#personal">Personal</a>
+          <a href="photography.html#videography">Videography</a>
+        </div>
+      </div>
+      <div class="nav__item" data-behavior="menu">
+        <a data-nav="software" href="software.html">Software</a>
+        <div class="nav__menu">
+          <a href="software.html#projects">Projects</a>
+          <a href="software.html#jobs">Jobs</a>
+        </div>
+      </div>
+      <a data-nav="education" href="education.html">Education</a>
+      <a data-nav="about" href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== Opening ======================================================= -->
+  <section class="wrap intro">
+    <div class="grid">
+      <div class="intro__name">
+        <p class="label" data-reveal="up">about</p>
+        <h1 data-reveal="mask" style="--i:1">I like knowing why it&nbsp;broke.</h1>
+      </div>
+
+      <div class="intro__body stack" style="--flow: var(--s3)">
+        <p class="lead" data-reveal="up" style="--i:2">
+          Most of my work happens at the seam between software and hardware,
+          where the bug could be in either one and the only way to find out is
+          to be methodical about it.
+        </p>
+        <p data-reveal="up" style="--i:3">
+          I'm in Conroe, Texas, and open to going wherever the work is. I speak
+          English and Spanish, I'm more comfortable in a terminal than in a
+          GUI, and I have spent three years on the kind of problems where a
+          loose jumper wire and a logic error look exactly the same from the
+          outside.
+        </p>
+      </div>
+
+      <figure class="intro__shot" data-reveal="up" style="--i:4">
+        <div class="ph" style="--ar: 4 / 5"><span>portrait &mdash; 4:5</span></div>
+        <figcaption class="label" style="margin-top: var(--s2)">[ a photo of you, ideally not a headshot ]</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== The story ===================================================== -->
+  <section class="wrap section">
+    <div class="ledger">
+      <div class="ledger__aside">
+        <p class="label" data-reveal="up">01</p>
+        <h2 class="ledger__title" data-reveal="up" style="--i:1">Teaching it first</h2>
+      </div>
+      <div class="ledger__main">
+        <div class="entry__body" data-reveal="up" style="max-width: 62ch">
+          <p>
+            I started teaching robotics and programming to K&ndash;12 students in
+            2022, and kept doing it for three years while I finished my degree.
+            That job is mostly live debugging: twelve kids, twelve different
+            wiring mistakes, and you have to find each one while the student is
+            watching and the class is still going.
+          </p>
+          <p>
+            It taught me the thing I'm most useful for. You cannot guess your
+            way through a wiring fault. You check the power, then the ground,
+            then the signal, then the code &mdash; in that order, every time, even
+            when you're sure you already know the answer. Especially then.
+          </p>
+          <p>
+            [ Optional: a specific memory here. The student who got something
+            working, the fault that took you an hour. One concrete story does
+            more for this page than another paragraph of principle. ]
+          </p>
+        </div>
+
+        <div class="grid" data-reveal="up" style="margin-top: var(--s4)">
+          <figure style="grid-column: span 6">
+            <div class="ph" style="--ar: 3 / 2"><span>teaching / a classroom bench</span></div>
+            <figcaption class="label" style="margin-top: var(--s2)">[ caption ]</figcaption>
+          </figure>
+          <figure style="grid-column: span 6">
+            <div class="ph" style="--ar: 3 / 2"><span>a board mid-build</span></div>
+            <figcaption class="label" style="margin-top: var(--s2)">[ caption ]</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger__aside">
+        <p class="label" data-reveal="up">02</p>
+        <h2 class="ledger__title" data-reveal="up" style="--i:1">Then building it</h2>
+      </div>
+      <div class="ledger__main">
+        <div class="entry__body" data-reveal="up" style="max-width: 62ch">
+          <p>
+            Watching the same twenty-minute fault repeat itself a hundred times
+            is a very direct brief for a piece of software. In 2026 I founded
+            Tiny Machines Lab to build it: a platform where instructors write
+            interactive robotics lectures and students program real hardware,
+            with automated checks that look at the wiring as well as the code.
+          </p>
+          <p>
+            Before that I was Lead Content Developer and Operations Manager at
+            LearnToBot, where I built the content platform, the internal tools
+            and the standardised machine images that every location ran on. The
+            through-line is the same: find the thing that wastes everyone's
+            time, and remove it properly rather than working around it.
+          </p>
+          <p>
+            I also run an Ubuntu server at home that hosts game servers for
+            friends, a couple of websites and my company's dashboard. It is the
+            best teacher I've had for the parts of this job nobody assigns you.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger__aside">
+        <p class="label" data-reveal="up">03</p>
+        <h2 class="ledger__title" data-reveal="up" style="--i:1">And the camera</h2>
+      </div>
+      <div class="ledger__main">
+        <div class="entry__body" data-reveal="up" style="max-width: 62ch">
+          <p>
+            [ How you got into photography, honestly. When you picked up a
+            camera, what made it stick. Don't force a link to the engineering
+            &mdash; if there is one, it will be obvious to the reader. ]
+          </p>
+          <p>
+            [ Motorsports: which series, which tracks, what you're chasing in a
+            panning shot. ]
+          </p>
+          <p>
+            [ Travel and street: where you've been, and what you tend to point
+            at when there's nothing scheduled to photograph. ]
+          </p>
+        </div>
+
+        <div class="grid" style="margin-top: var(--s4)">
+          <figure data-reveal="up" style="grid-column: span 4">
+            <div class="ph" style="--ar: 3 / 4"><span>motorsports</span></div>
+          </figure>
+          <figure data-reveal="up" style="grid-column: span 4; --i:1">
+            <div class="ph" style="--ar: 3 / 4"><span>travel</span></div>
+          </figure>
+          <figure data-reveal="up" style="grid-column: span 4; --i:2">
+            <div class="ph" style="--ar: 3 / 4"><span>street</span></div>
+          </figure>
+        </div>
+
+        <p class="label" style="margin-top: var(--s3)" data-reveal="up">
+          More of it on the <a class="link link--on" href="photography.html">photography page</a>.
+        </p>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger__aside">
+        <p class="label" data-reveal="up">04</p>
+        <h2 class="ledger__title" data-reveal="up" style="--i:1">Away from both</h2>
+      </div>
+      <div class="ledger__main">
+        <div class="entry__body" data-reveal="up" style="max-width: 62ch">
+          <p>
+            [ The human paragraph. Where you grew up, what your family is like,
+            what you do on a Sunday, what you're bad at. This is the one that
+            makes people remember the page, so it's worth writing badly first
+            and fixing later rather than leaving it polished and empty. ]
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ======================================================= -->
+  <section class="wrap section">
+    <div class="ledger ledger--flat">
+      <div class="ledger__aside">
+        <h2 class="ledger__title" data-reveal="up">Elsewhere</h2>
+        <p class="ledger__note" data-reveal="up" style="--i:1">
+          Email is the one I actually check.
+        </p>
+      </div>
+      <div class="ledger__main">
+        <div class="entry" data-reveal="up">
+          <div class="entry__head">
+            <h4><a class="link" href="mailto:pedrobavdaz@gmail.com">pedrobavdaz@gmail.com</a></h4>
+            <span class="num">email</span>
+          </div>
+        </div>
+        <div class="entry" data-reveal="up" style="--i:1">
+          <div class="entry__head">
+            <h4><a class="link" href="https://github.com/PedroBavdaz">github.com/PedroBavdaz</a></h4>
+            <span class="num">code</span>
+          </div>
+        </div>
+        <div class="entry" data-reveal="up" style="--i:2">
+          <div class="entry__head">
+            <h4><a class="link" href="#">[ instagram ]</a></h4>
+            <span class="num">frames</span>
+          </div>
+        </div>
+        <div class="entry" data-reveal="up" style="--i:3">
+          <div class="entry__head">
+            <h4><a class="link" href="#">[ linkedin ]</a></h4>
+            <span class="num">formal</span>
+          </div>
+        </div>
+        <div class="entry" data-reveal="up" style="--i:4">
+          <div class="entry__head">
+            <h4><a class="link" href="assets/Pedro_Bavdaz_Resume.pdf">Resume &mdash; PDF</a></h4>
+            <span class="num">2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <p class="label" data-reveal="up">that's it</p>
+      <h3 data-reveal="up" style="--i:1">Thanks for <span class="sig">reading</span>.</h3>
+    </div>
+    <div class="foot__links label">
+      <a class="link" href="software.html">Software</a>
+      <a class="link" href="photography.html">Photography</a>
+      <a class="link" href="education.html">Education</a>
+      <span>&copy; <span data-year>2026</span> Pedro Bavdaz</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /.sheet -->
+
+</body>
+</html>

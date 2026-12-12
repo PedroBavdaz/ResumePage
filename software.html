@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software &mdash; Pedro Bavdaz</title>
+<meta name="description" content="Projects and roles: embedded systems, test automation, and a K-12 robotics platform built end to end.">
+<meta name="theme-color" content="#f2efe8">
+<script>var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.dataset.booted)d.classList.remove("js")},1200)</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/app.js" defer></script>
+</head>
+
+<body data-page="software">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Background photograph for this page. One <img>, so it gets srcset and a
+     phone downloads the small file. Swap the src for your own; README has the
+     full <picture> block with AVIF. Behind the glass sheet below. -->
+<div class="bg" aria-hidden="true">
+  <img src="assets/img/bg/placeholder.svg" alt="" decoding="async"
+       data-page-bg="software">
+</div>
+
+<div class="sheet">
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="mark" href="index.html">Pedro Bavdaz<span>&ensp;/&ensp;resume</span></a>
+    <nav class="nav" aria-label="Sections">
+      <div class="nav__item" data-behavior="menu">
+        <a data-nav="photography" href="photography.html">Photography</a>
+        <div class="nav__menu">
+          <a href="photography.html#street">Street</a>
+          <a href="photography.html#landscapes">Landscapes</a>
+          <a href="photography.html#motorsports">Motorsports</a>
+          <a href="photography.html#personal">Personal</a>
+          <a href="photography.html#videography">Videography</a>
+        </div>
+      </div>
+      <div class="nav__item" data-behavior="menu">
+        <a data-nav="software" href="software.html">Software</a>
+        <div class="nav__menu">
+          <a href="software.html#projects">Projects</a>
+          <a href="software.html#jobs">Jobs</a>
+        </div>
+      </div>
+      <a data-nav="education" href="education.html">Education</a>
+      <a data-nav="about" href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="wrap" style="padding-block: var(--s6) var(--s4)">
+    <div class="ledger ledger--flat" style="padding-block: 0">
+      <div class="ledger__aside" data-behavior="setindex">
+        <p class="label" data-reveal="up">software</p>
+        <nav class="setindex" aria-label="Projects and jobs" data-reveal="up" style="--i:1">
+          <a href="#p-01">01 &nbsp;Tiny Machines Lab</a>
+          <a href="#p-02">02 &nbsp;Local AI Voice Assistant</a>
+          <a href="#p-03">03 &nbsp;Linux Homelab</a>
+          <a href="#p-04">04 &nbsp;LearnToBot &mdash; platform &amp; ops</a>
+          <a href="#p-05">05 &nbsp;LearnToBot &mdash; instruction</a>
+          <a href="#p-06">06 &nbsp;DeLorean Motor Company</a>
+        </nav>
+      </div>
+      <div class="ledger__main">
+        <h1 data-reveal="mask">Built</h1>
+        <p class="lead" data-reveal="up" style="margin-top: var(--s3); --i:1">
+          Microcontroller systems, the test automation that proves they work, and
+          the pipelines that ship them. Mostly Python, C/C++ and Linux, with a
+          Node and React layer on top when there are people to serve.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+   <section id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects" class="label" data-reveal="up"
+        style="padding-top: var(--s4); border-top: 1px solid var(--rule)">projects</h2>
+
+    <!-- 01 ---------------------------------------------------------------- -->
+    <article class="ledger" id="p-01">
+      <div class="ledger__aside">
+        <div class="ledger__head">
+          <span class="num">01</span>
+          <span class="label">Jul 2026 &mdash; present</span>
+        </div>
+        <h2 class="ledger__title" data-reveal="up">Tiny Machines Lab</h2>
+        <p class="ledger__note" data-reveal="up" style="--i:1">
+          Founder &amp; Lead Software Engineer. A K&ndash;12 STEM learning platform,
+          built and shipped end to end. In use in classrooms.
+        </p>
+        <div class="ledger__meta row" data-reveal="up" style="--i:2">
+          <span class="tag">Python</span>
+          <span class="tag">CircuitPython</span>
+          <span class="tag">Electron</span>
+          <span class="tag">USB serial</span>
+          <span class="tag">GitHub Actions</span>
+        </div>
+      </div>
+
+      <div class="ledger__main">
+        <figure data-reveal="up"><div class="ph" style="--ar: 16 / 10"><span>screenshot &mdash; the block editor or a lecture in progress</span></div></figure>
+
+        <div class="entry" data-reveal="up" style="--i:1">
+          <div class="entry__head"><h4>The problem</h4><span class="num">01</span></div>
+          <div class="entry__body">
+            <p>
+              Teaching robotics means every student is running different code on
+              a different board with different wiring. Finding out why one
+              desk's robot won't move is most of the lesson, and it doesn't
+              scale past one instructor in one room.
+            </p>
+          </div>
+        </div>
+
+        <div class="entry" data-reveal="up" style="--i:2">
+          <div class="entry__head"><h4>What I built</h4><span class="num">02</span></div>
+          <div class="entry__body">
+            <p>
+              A platform where instructors author interactive robotics and coding
+              lectures, and students program real hardware from visual blocks or
+              Python. Underneath it is hardware-in-the-loop control software that
+              drives Raspberry Pi Pico boards over USB serial, flashes firmware
+              automatically, and exchanges data live with the running board.
+            </p>
+            <p>
+              The piece I'd defend hardest is the automated verification: it
+              checks a student's code <em>and</em> their physical wiring against a
+              reference, step by step, so the system can say which jumper is in
+              the wrong hole instead of just "it doesn't work".
+            </p>
+            <p>
+              A code-generation engine converts visual blocks to and from Python
+              and CircuitPython in both directions, so a student can graduate from
+              blocks to text without losing their program.
+            </p>
+          </div>
+        </div>
+
+        <div class="entry" data-reveal="up" style="--i:3">
+          <div class="entry__head"><h4>Shipping it</h4><span class="num">03</span></div>
+          <div class="entry__body">
+            <p>
+              CI/CD on GitHub Actions: automated tests plus cross-platform release
+              builds for Windows and Linux, so a classroom fix goes out the same
+              day it's written.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 ---------------------------------------------------------------- -->
+    <article class="ledger" id="p-02">
+      <div class="ledger__aside">
+        <div class="ledger__head">
+          <span class="num">02</span>
+          <span class="label">project</span>
+        </div>
+        <h2 class="ledger__title" data-reveal="up">Local AI Voice Assistant</h2>
+        <p class="ledger__note" data-reveal="up" style="--i:1">
+          A voice assistant that runs entirely offline &mdash; no cloud, no account,
+          nothing leaving the machine.
+        </p>
+        <div class="ledger__meta row" data-reveal="up" style="--i:2">
+          <span class="tag">Python</span>
+          <span class="tag">multithreading</span>
+          <span class="tag">local LLMs</span>
+        </div>
+      </div>
+      <div class="ledger__main">
+        <div class="entry" data-reveal="up">
+          <div class="entry__head"><h4>What it is</h4><span class="num">01</span></div>
+          <div class="entry__body">
+            <p>
+              A fully offline voice assistant built around a multithreaded,
+              low-latency audio pipeline &mdash; capture, transcription, inference and
+              speech all overlapping rather than queued, which is what keeps the
+              gap between question and answer short enough to feel like talking.
+            </p>
+          </div>
+        </div>
+        <div class="entry" data-reveal="up" style="--i:1">
+          <div class="entry__head"><h4>Why offline</h4><span class="num">02</span></div>
+          <div class="entry__body">
+            <p>
+              Latency and privacy, in that order. It also forced the pipeline to
+              be efficient rather than hiding behind someone else's GPU.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 ---------------------------------------------------------------- -->
+    <article class="ledger" id="p-03">
+      <div class="ledger__aside">
+        <div class="ledger__head">
+          <span class="num">03</span>
+          <span class="label">ongoing</span>
+        </div>
+        <h2 class="ledger__title" data-reveal="up">Linux Homelab</h2>
+        <p class="ledger__note" data-reveal="up" style="--i:1">
+          An Ubuntu server I built and still run, in production for people who
+          will tell me when it's down.
+        </p>
+        <div class="ledger__meta row" data-reveal="up" style="--i:2">
+          <span class="tag">Ubuntu Server</span>
+          <span class="tag">Linux</span>
+          <span class="tag">networking</span>
+        </div>
+      </div>
+      <div class="ledger__main">
+        <div class="entry" data-reveal="up">
+          <div class="entry__head"><h4>What it runs</h4><span class="num">01</span></div>
+          <div class="entry__body">
+            <p>
+              Game servers for three titles (~10 concurrent players), two
+              websites, and the dashboard for Tiny Machines Lab.
+            </p>
+          </div>
+        </div>
+        <div class="entry" data-reveal="up" style="--i:1">
+          <div class="entry__head"><h4>What it taught me</h4><span class="num">02</span></div>
+          <div class="entry__body">
+            <p>
+              Configuration, maintenance and crash troubleshooting on a box that
+              real people depend on &mdash; which is a different discipline from
+              getting something working once.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+   </section>
+
+   <section id="jobs" aria-labelledby="h-jobs">
+    <h2 id="h-jobs" class="label" data-reveal="up"
+        style="padding-top: var(--s4); border-top: 1px solid var(--rule)">jobs</h2>
+
+    <!-- 04 ---------------------------------------------------------------- -->
+    <article class="ledger" id="p-04">
+      <div class="ledger__aside">
+        <div class="ledger__head">
+          <span class="num">04</span>
+          <span class="label">2025 &ndash; 2026</span>
+        </div>
+        <h2 class="ledger__title" data-reveal="up">LearnToBot</h2>
+        <p class="ledger__note" data-reveal="up" style="--i:1">
+          Lead Content Developer &amp; Operations Manager, NORP, LLC &mdash; Conroe, TX.
+        </p>
+        <div class="ledger__meta row" data-reveal="up" style="--i:2">
+          <span class="tag">Node.js</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Arduino</span>
+          <span class="tag">system imaging</span>
+        </div>
+      </div>
+      <div class="ledger__main">
+        <div class="entry" data-reveal="up">
+          <div class="entry__head"><h4>Content platform &amp; internal tools</h4><span class="num">01</span></div>
+          <div class="entry__body">
+            <p>
+              Built the company's content platform on Node.js and PostgreSQL,
+              plus the internal tools instructors used across every location.
+            </p>
+          </div>
+        </div>
+        <div class="entry" data-reveal="up" style="--i:1">
+          <div class="entry__head"><h4>Hardware deployment</h4><span class="num">02</span></div>
+          <div class="entry__body">
+            <p>
+              Standardised deployment images used at every location, so a machine
+              in one classroom was configured identically to a machine in another
+              &mdash; which removed an entire category of support call.
+            </p>
+          </div>
+        </div>
+        <div class="entry" data-reveal="up" style="--i:2">
+          <div class="entry__head"><h4>Curriculum &amp; documentation</h4><span class="num">03</span></div>
+          <div class="entry__body">
+            <p>
+              Led the embedded robotics curriculum &mdash; Arduino, Raspberry Pi Pico,
+              sensors, motors, wireless. Wrote the technical documentation and the
+              hardware/software specs, and managed equipment inventory and
+              scheduling.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 ---------------------------------------------------------------- -->
+    <article class="ledger" id="p-05">
+      <div class="ledger__aside">
+        <div class="ledger__head">
+          <span class="num">05</span>
+          <span class="label">2022 &ndash; 2025</span>
+        </div>
+        <h2 class="ledger__title" data-reveal="up">Teaching</h2>
+        <p class="ledger__note" data-reveal="up" style="--i:1">
+          Computer Science &amp; Robotics Instructor, LearnToBot (NORP, LLC).
+        </p>
+        <div class="ledger__meta row" data-reveal="up" style="--i:2">
+          <span class="tag">Python</span>
+          <span class="tag">CircuitPython</span>
+          <span class="tag">Arduino</span>
+          <span class="tag">electronics</span>
+        </div>
+      </div>
+      <div class="ledger__main">
+        <div class="entry" data-reveal="up">
+          <div class="entry__head"><h4>Three years of live debugging</h4><span class="num">01</span></div>
+          <div class="entry__body">
+            <p>
+              Taught electronics, robotics and programming to K&ndash;12 students,
+              diagnosing wiring, sensor, motor and code faults in real time, in
+              front of the person who made them.
+            </p>
+            <p>
+              It is the reason I build the tooling I build. Everything in Tiny
+              Machines Lab exists because I watched the same fault cost the same
+              twenty minutes a hundred times.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06 ---------------------------------------------------------------- -->
+    <article class="ledger" id="p-06">
+      <div class="ledger__aside">
+        <div class="ledger__head">
+          <span class="num">06</span>
+          <span class="label">2023</span>
+        </div>
+        <h2 class="ledger__title" data-reveal="up">DeLorean Motor Company</h2>
+        <p class="ledger__note" data-reveal="up" style="--i:1">
+          CAD Designer, freelance &mdash; Humble, TX.
+        </p>
+        <div class="ledger__meta row" data-reveal="up" style="--i:2">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">3D CAD</span>
+        </div>
+      </div>
+      <div class="ledger__main">
+        <div class="entry" data-reveal="up">
+          <div class="entry__head"><h4>Legacy parts, rebuilt</h4><span class="num">01</span></div>
+          <div class="entry__body">
+            <p>
+              Recreated legacy vehicle parts as 3D SolidWorks models, working from
+              scanned 2D paper drawings, and revised existing part files to
+              reflect design changes and corrections.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+   </section>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <p class="label" data-reveal="up">work</p>
+      <h3 data-reveal="up" style="--i:1">Open to embedded and <span class="sig">test automation</span> roles.</h3>
+    </div>
+    <div class="foot__links label">
+      <a class="link" href="mailto:pedrobavdaz@gmail.com">Email</a>
+      <a class="link" href="https://github.com/PedroBavdaz">GitHub</a>
+      <a class="link" href="photography.html">Photography</a>
+      <span>&copy; <span data-year>2026</span> Pedro Bavdaz</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /.sheet -->
+
+</body>
+</html>

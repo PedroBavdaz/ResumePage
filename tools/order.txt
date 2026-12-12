@@ -1,0 +1,16 @@
+# The running order of the Videography section, best first.
+# One slug per line; '#' comments. Read by tools\build-photography.ps1.
+#
+# Any film not listed here still appears, after the listed ones, in the
+# order it comes out of the manifest - so adding a film never drops it,
+# it just lands at the back until you put it somewhere.
+#
+# Slugs come from assets\video\work\manifest.json; titles from titles.txt.
+
+the-light-burn-dimmer                       # The Lights Burn Dimmer
+copy-8648b35c-f111-4355-8543-dfcf83602382   # Peace
+6e1b7639bf64417a9cf935c15fabad44            # Dreams
+mc3                                         # Minecraft
+tell-my-mother-im-sorry                     # Tell My Mother I'm Sorry
+test2                                       # Hometown
+mines                                       # Mines

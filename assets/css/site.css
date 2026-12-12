@@ -1,0 +1,1402 @@
+/* ==========================================================================
+   site.css — components. Assembled from base.css tokens only.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Masthead. Four links in a scrollable row on small screens — no hamburger,
+   no JS. Active state is driven by body[data-page], so there is exactly one
+   nav in the codebase and no per-page variant.
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   Background plane + glass sheet
+
+   .bg is one fixed, composited layer holding the page's photograph. It is a
+   real <img>, not a CSS background, so it gets srcset and the phone can
+   download a small file. `background-attachment: fixed` is deliberately not
+   used - it repaints on every scroll frame and is the classic cause of
+   scroll jank on iOS.
+
+   .sheet is the column the content sits in. The photo stays visible down
+   either side of it.
+   -------------------------------------------------------------------------- */
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: var(--paper);
+}
+.bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* knocks the photo back so type on the sheet stays readable over anything */
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--paper) 26%, transparent);
+}
+
+.sheet {
+  position: relative;
+  z-index: 0;
+  /* The band of background either side is --edge, not whatever is left over
+     after a fixed cap, so the sheet keeps filling the screen as it widens. */
+  width: calc(100% - var(--edge) * 2);
+  margin-inline: auto;
+  min-height: 100svh;
+  /* Narrow screens: translucent, but NO backdrop-filter. Plain alpha
+     compositing is nearly free, while a full-height blur over a fixed image
+     is the single most expensive thing you can ask a phone GPU to do while
+     scrolling. There is barely any photo beside the sheet at this width
+     anyway, so the blur would buy almost nothing. */
+  background: color-mix(in oklab, var(--paper) 94%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 7%, transparent);
+}
+
+/* Wide enough for the photo to actually read down the sides: real glass. */
+@media (min-width: 64rem) {
+  .sheet {
+    /* Same at 1920 and below as it has always been; keeps growing past that
+     so the band of photograph stays in proportion on a wide monitor. */
+  --edge: clamp(2rem, 5vw, 9rem);
+    background: color-mix(in oklab, var(--paper) 74%, transparent);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--ink) 9%, transparent),
+      0 2rem 5rem -2.5rem rgb(14 16 18 / 0.5);
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .sheet { backdrop-filter: blur(22px) saturate(1.18); }
+  }
+}
+
+/* No backdrop-filter support, or the reader has asked for less transparency:
+   fall back to solid paper rather than unreadable text over a photograph. */
+@supports not (backdrop-filter: blur(1px)) {
+  .sheet { background: color-mix(in oklab, var(--paper) 96%, transparent); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sheet {
+    background: var(--paper);
+    backdrop-filter: none;
+  }
+}
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  /* more opaque than the sheet: this strip has to hide the content sliding
+     underneath it as well as the photograph behind that */
+  background: color-mix(in oklab, var(--paper) 92%, transparent);
+  border-bottom: 1px solid var(--rule);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .masthead { backdrop-filter: saturate(1.3) blur(10px); }
+}
+
+.masthead__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 var(--s4);
+  min-height: var(--head);
+}
+
+.mark {
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  font-size: var(--t-base);
+  white-space: nowrap;
+}
+.mark span { color: var(--ink-3); font-weight: 400; }
+
+/* No overflow-x here: a scroll container would clip the dropdowns. On narrow
+   screens the nav wraps onto its own row instead. */
+.nav {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s3);
+}
+
+/* Nav ink lives in two tokens, so the bar over footage inverts by swapping
+   them rather than by out-specifying the active-state selector below -
+   which is exactly how the active link ended up near-black on a dark bar. */
+.masthead {
+  --nav-off: var(--ink-2);
+  --nav-on: var(--ink);
+}
+
+/* top-level items: a bare link, or a link that owns a menu */
+.nav > a,
+.nav__item > a {
+  font-size: var(--t-sm);
+  color: var(--nav-off);
+  white-space: nowrap;
+  padding-block: 0.9rem;
+  position: relative;
+  display: block;
+  transition: color var(--d1) var(--ease);
+}
+.nav > a::after,
+.nav__item > a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(var(--sx, 0));
+  transform-origin: left;
+  transition: transform var(--d2) var(--ease);
+}
+.nav > a:hover,
+.nav__item:hover > a,
+.nav__item:focus-within > a { color: var(--nav-on); }
+.nav > a:hover::after,
+.nav__item:hover > a::after,
+.nav__item:focus-within > a::after { --sx: 1; }
+
+/* --- Dropdown -------------------------------------------------------------
+   Opens on hover and on keyboard focus with no JS at all. On touch, app.js
+   makes the first tap open it and the second follow the link. */
+
+.nav__item { position: relative; }
+
+.nav__menu {
+  position: absolute;
+  top: 100%;
+  left: calc(var(--s2) * -1);
+  min-width: max-content;
+  display: grid;
+  padding: var(--s2) 0;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  box-shadow: 0 1rem 2rem -1.25rem rgb(22 24 27 / 0.3);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -0.35rem, 0);
+  transition:
+    opacity var(--d1) var(--ease),
+    transform var(--d1) var(--ease),
+    visibility 0s linear var(--d1);
+}
+
+@media (hover: hover) {
+  .nav__item:hover > .nav__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+.nav__item:focus-within > .nav__menu,
+.nav__item[data-open="true"] > .nav__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.nav__menu a {
+  font: 400 var(--t-sm)/1 var(--sans);
+  color: var(--ink-2);
+  padding: 0.6rem var(--s3);
+  white-space: nowrap;
+  transition: color var(--d1) var(--ease), background-color var(--d1) var(--ease);
+}
+.nav__menu a:hover { color: var(--ink); background: var(--paper-sunk); }
+
+@media (max-width: 46rem) {
+  :root { --head: 6.1rem; }
+  .masthead__in { justify-content: flex-start; }
+  .mark { padding-block: var(--s2); }
+  .mark span { display: none; }
+  .nav {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    gap: var(--s2);
+    border-top: 1px solid var(--rule);
+  }
+  .nav > a,
+  .nav__item > a { padding-block: 0.75rem; }
+  .nav__menu { left: 0; }
+  /* keep the last menu on screen */
+  .nav__item:last-of-type .nav__menu { left: auto; right: 0; }
+}
+
+/* the one selector that handles every page's active link */
+body[data-page="photography"] a[data-nav="photography"],
+body[data-page="software"]    a[data-nav="software"],
+body[data-page="education"]   a[data-nav="education"],
+body[data-page="about"]       a[data-nav="about"] {
+  color: var(--nav-on);
+}
+body[data-page="photography"] a[data-nav="photography"]::after,
+body[data-page="software"]    a[data-nav="software"]::after,
+body[data-page="education"]   a[data-nav="education"]::after,
+body[data-page="about"]       a[data-nav="about"]::after { --sx: 1; }
+
+/* --------------------------------------------------------------------------
+   Intro — asymmetric. Text hangs on column 2; the portrait breaks out of the
+   grid on the right and sits lower than the type.
+   -------------------------------------------------------------------------- */
+
+.intro { padding-block: var(--s6) var(--s5); }
+
+.intro__name {
+  grid-column: 1 / -1;
+  margin-bottom: var(--s4);
+}
+.intro__body { grid-column: 2 / 7; }
+/* Five of twelve columns is a comfortable measure at 1440 and a 98-character
+   line on an ultrawide. The page is free to fill the monitor; a line of text
+   is not. Same cap the entry copy uses. */
+.intro__body > p { max-width: 56ch; }
+.intro__shot {
+  grid-column: 9 / 13;
+  margin-top: var(--s5);
+}
+.intro__meta {
+  grid-column: 2 / 7;
+  margin-top: var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 62rem) {
+  .intro__body, .intro__meta { grid-column: 1 / -1; }
+  /* no `order` here — reordering a grid item that is also explicitly placed
+     by column scrambles auto-placement for everything after it */
+  .intro__shot {
+    grid-column: 1 / 8;
+    margin-top: var(--s4);
+    max-width: 21rem;
+  }
+}
+@media (max-width: 40rem) {
+  .intro__shot { grid-column: 1 / -1; max-width: 15rem; }
+}
+
+/* --------------------------------------------------------------------------
+   The split. Two planes, software / photography.
+   Pointer proximity writes --p (0→1) on each panel; one rAF-coalesced
+   listener on the container does both. CSS :hover is the no-JS fallback.
+   -------------------------------------------------------------------------- */
+
+.split {
+  /* positioned so the panels' offsetLeft is measured against it — app.js
+     reads geometry that way because offsetLeft ignores transforms */
+  position: relative;
+  display: grid;
+  /* not 1fr 1fr — the seam sits left of centre on purpose */
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: var(--s1);
+  align-items: stretch;
+  padding-inline: var(--gutter);
+  padding-bottom: var(--s6);
+}
+
+.panel {
+  --p: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: min(78svh, 46rem);
+  padding: var(--s4);
+  overflow: hidden;
+  border-radius: 2px;
+  isolation: isolate;
+  transform: scale(calc(1 + var(--p) * 0.022));
+  transition: transform var(--d2) var(--ease), box-shadow var(--d2) var(--ease);
+  z-index: calc(1 + var(--p));
+}
+.panel:hover { box-shadow: var(--shadow); }
+
+/* the right-hand plane is dropped — the asymmetry is the whole point */
+.panel--ph { margin-top: var(--s5); }
+
+.panel--sw { background: var(--graphite); color: var(--bone); }
+.panel--ph { background: var(--bone);     color: var(--graphite); }
+
+/* inner plane zooms a little further than the panel: cheap depth, no blur */
+.panel__plane {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scale(calc(1.02 + var(--p) * 0.05));
+  transition: transform var(--d3) var(--ease), opacity var(--d2) var(--ease);
+  opacity: calc(0.5 + var(--p) * 0.5);
+}
+.panel__plane img { width: 100%; height: 100%; object-fit: cover; }
+
+.panel__label { color: inherit; opacity: 0.55; }
+
+.panel__title {
+  font-size: var(--t-xl);
+  margin-top: var(--s2);
+}
+
+.panel__note {
+  max-width: 26ch;
+  margin-top: var(--s2);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
+/* "enter" slides in as the panel is approached */
+.panel__go {
+  margin-top: var(--s3);
+  font: 400 var(--t-xs)/1 var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  opacity: calc(0.25 + var(--p) * 0.75);
+  transform: translate3d(calc(var(--p) * 0.4rem), 0, 0);
+  transition: opacity var(--d2) var(--ease), transform var(--d2) var(--ease);
+}
+.panel__go::after {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(calc(0.3 + var(--p) * 0.7));
+  transform-origin: left;
+  transition: transform var(--d2) var(--ease);
+}
+
+/* Fallback for no-JS and coarse pointers. Once app.js takes over --p it adds
+   .has-pointer-split, which retires this rule so the two can't fight. */
+@media (hover: hover) {
+  html:not(.has-pointer-split) .panel:hover,
+  html:not(.has-pointer-split) .panel:focus-visible { --p: 1; }
+}
+
+@media (max-width: 52rem) {
+  .split { grid-template-columns: 1fr; padding-bottom: var(--s5); }
+  .panel { min-height: 20rem; padding: var(--s3); }
+  .panel--ph { margin-top: 0; }
+  .panel__plane { opacity: 0.75; transform: scale(1.02); }
+  .panel__go { opacity: 0.8; }
+}
+
+/* --------------------------------------------------------------------------
+   Ledger — THE reusable section component.
+   Sticky notes column + scrolling content column. Used by photography (set
+   notes beside frames), software (project beside write-up) and education
+   (with sticky off). One block, three uses.
+   -------------------------------------------------------------------------- */
+
+.ledger {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: var(--s4) var(--gutter);
+  padding-block: var(--s6);
+}
+.ledger + .ledger { border-top: 1px solid var(--rule); }
+
+.ledger__aside {
+  position: sticky;
+  top: calc(var(--head) + var(--s2));
+  align-self: start;
+}
+.ledger--flat .ledger__aside { position: static; }
+
+.ledger__head { display: flex; gap: var(--s2); align-items: baseline; }
+/* sized down from h2: these sit in a ~20rem column, where the full display
+   size would wrap every title onto three lines */
+.ledger__title {
+  font-size: var(--t-lg);
+  margin-block: var(--s1) var(--s2);
+}
+.ledger__note { font-size: var(--t-sm); color: var(--ink-2); max-width: 30ch; }
+.ledger__meta { margin-top: var(--s3); }
+
+@media (max-width: 62rem) {
+  .ledger {
+    grid-template-columns: 1fr;
+    gap: var(--s3);
+    padding-block: var(--s5);
+  }
+  .ledger__aside { position: static; }
+}
+
+/* --------------------------------------------------------------------------
+   Photography grid, filters and lightbox.
+   -------------------------------------------------------------------------- */
+
+/* Justified rows, the way a contact sheet or a picture desk lays out.
+   Every tile declares its own aspect ratio in --ar and nothing else. Because
+   both flex-grow and flex-basis are proportional to --ar, each tile's final
+   width lands proportional to its ratio, so every tile on a line resolves to
+   exactly the same height and the row justifies flush to both edges. Wide
+   frames take more room, portraits take less, and they interlock on their
+   own. No spans to assign, no JS measuring, no breakpoints. */
+.jgrid {
+  --h: clamp(6.5rem, 11vw, 12rem);      /* target row height */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.jgrid .tile {
+  --ar: 1.5;
+  flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--h));
+  aspect-ratio: var(--ar);
+  min-width: 0;
+  /* stops a short last row from blowing up to double height */
+  max-width: calc(var(--ar) * var(--h) * 2.1);
+}
+
+/* Invisible tail items. They soak up the leftover space on the final row so
+   it keeps the same height as the rows above it instead of stretching. */
+.jfill {
+  flex: 120 1 14rem;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--paper-sunk);
+  cursor: zoom-in;
+  padding: 0;
+  border: 0;
+  display: block;
+  color: inherit;
+  text-align: left;
+  /* no width/height here: flex-basis and aspect-ratio own the geometry */
+}
+.tile .ph,
+.tile img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+
+/* --- Pop-out on hover -----------------------------------------------------
+   The tile itself lifts out of the row and overlaps its neighbours, rather
+   than the photograph zooming inside a fixed frame. Transform is visual
+   only, so nothing reflows and the row never shifts.
+
+   The z-index transition is the fiddly part: it has to rise immediately on
+   the way in, but wait for the shrink to finish on the way out, or the tile
+   ducks behind its neighbour while it is still moving. A 0s transition with
+   a delay does exactly that, and :hover cancels the delay.
+
+   Mouse only. On a touch screen there is no hover to enter or leave, so the
+   whole thing is skipped rather than firing on tap. */
+@media (hover: hover) and (pointer: fine) {
+  .jgrid .tile {
+    z-index: 1;
+    transition: transform var(--d2) var(--ease),
+                box-shadow var(--d2) var(--ease),
+                z-index 0s linear var(--d2);
+  }
+  .jgrid .tile:hover,
+  .jgrid .tile:focus-visible {
+    transform: translate3d(0, -0.25rem, 0) scale(1.06);
+    box-shadow: 0 1.25rem 2.25rem -0.9rem rgb(14 16 18 / 0.45);
+    z-index: 5;
+    transition-delay: 0s;
+  }
+}
+
+/* An instant 6% jump is worse than no movement at all, so take the pop away
+   rather than let the global 1ms override snap it. */
+@media (prefers-reduced-motion: reduce) {
+  .jgrid .tile:hover,
+  .jgrid .tile:focus-visible { transform: none; }
+}
+
+/* caption slides up on hover; hidden entirely on touch, where there is no
+   hover state to reveal it */
+.tile__cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.5rem 0.6rem;
+  font: 400 var(--t-xs)/1.3 var(--mono);
+  color: var(--paper);
+  background: linear-gradient(to top, rgb(16 18 20 / 0.78), transparent);
+  opacity: 0;
+  transform: translate3d(0, 0.4rem, 0);
+  transition: opacity var(--d1) var(--ease), transform var(--d1) var(--ease);
+}
+@media (hover: hover) {
+  .tile:hover .tile__cap,
+  .tile:focus-visible .tile__cap { opacity: 1; transform: none; }
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: translate3d(0, 0.5rem, 0); }
+}
+
+/* --- Page head ------------------------------------------------------------
+   Title on the left, one line on the right. Stacks and left-aligns on
+   narrow screens, where a right-aligned ragged line reads as a mistake. */
+
+.pagehead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s2) var(--s4);
+}
+.pagehead__note { max-width: 34ch; }
+@media (min-width: 46rem) {
+  .pagehead__note { text-align: right; }
+}
+
+/* --- Section heads --------------------------------------------------------
+   Each of the three divisions gets a rule, a title and a count. Tight: the
+   head is one line tall so the pictures start almost immediately. */
+
+.pset + .pset { margin-top: var(--s4); }
+
+.pset__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2) var(--s3);
+  flex-wrap: wrap;
+  padding-bottom: var(--s2);
+  margin-bottom: var(--s2);
+  border-bottom: 1px solid var(--rule);
+}
+.pset__head h2 {
+  font-size: var(--t-lg);
+  margin-right: auto;
+}
+.pset__head .label { white-space: nowrap; }
+
+/* --- Albums ---------------------------------------------------------------
+   One level below a division. A division holds either a single grid (street,
+   personal) or a run of albums (motorsports). An album is just a head and a
+   grid, so it reuses everything the division already has, one size down.
+
+   Each .jgrid is its own lightbox group, so the arrows walk one album and
+   stop - that is what makes a set of eight feel like a set of eight.
+   -------------------------------------------------------------------------- */
+
+/* Stills / Rollers: a horizontal menu, one panel at a time. This is the main
+   control of the division, not a metadata chip, so it is sized like one -
+   display type, real padding, a filled selected state you cannot miss.
+   With JS off nothing is hidden and both panels simply stack. */
+.tabs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s3) 0;
+  padding-top: var(--s3);
+  border-top: 2px solid var(--ink);
+}
+.tab {
+  font: 600 var(--t-md)/1 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink-3);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.55em 1.15em;
+  cursor: pointer;
+  transition: color var(--d1) var(--ease), border-color var(--d1) var(--ease),
+              background-color var(--d1) var(--ease);
+}
+.tab:hover { color: var(--ink); border-color: var(--ink-3); }
+.tab[aria-selected="true"] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.tabs__panel { animation: settle var(--d2) var(--ease) both; }
+
+/* --- Albums as collages ---------------------------------------------------
+   Two levels of the same idea. Each album is a small collage of its own
+   frames, justified on their aspect ratios exactly like a division is; and
+   the albums themselves tile across the page rather than stacking in rows,
+   so you see several people at once instead of one per screenful.
+
+   auto-fill lets the column count follow the width with no breakpoints:
+   three across on a wide screen, two on a laptop, one on a phone. */
+.albums {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr));
+  gap: var(--s4) var(--s3);
+  align-items: start;
+  /* a collage stops growing past this, so on a wide screen the albums stay
+     a readable contact-sheet size instead of ballooning */
+  justify-items: start;
+}
+.album { width: 100%; max-width: 32rem; }
+
+/* A collage sits in a column roughly a third of a division's width, so its
+   target row height comes down to match - otherwise every album would be
+   three frames tall and the collage would read as a list. */
+/* Albums do NOT use the justified layout the big grids use. Packing by
+   aspect ratio is right for one long gallery, but in a six-to-nine frame
+   album it leaves a ragged bottom edge - a stray tall frame, a half-empty
+   last row. Here every cell is the same height and every row is full
+   width, so the album is always a clean rectangle however many frames it
+   holds, and the frames are cropped to fit. --cols is set per album by the
+   generator to whatever leaves the fullest last row. Nothing is lost to
+   the crop: the lightbox still opens the whole uncropped frame. */
+.album .jgrid {
+  --cols: 3;
+  --gap: 3px;
+  --cell: clamp(4rem, 5.5vw, 6.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+.album .jgrid .tile {
+  flex: 1 1 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  height: var(--cell);
+  min-width: 0;
+}
+.album .jgrid .tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the justified layout's row-filling shims have no job in here */
+.album .jgrid .jfill { display: none; }
+
+.album__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s1) var(--s2);
+  flex-wrap: wrap;
+  margin-bottom: var(--s2);
+  padding-bottom: var(--s1);
+  border-bottom: 1px solid var(--rule);
+}
+.album__head h4 {
+  font-size: var(--t-base);
+  font-weight: 600;
+  margin: 0;
+}
+.album__head .label { margin-left: auto; white-space: nowrap; }
+
+/* A set is tighter than a division: smaller target row height, so six to ten
+   frames read as one object rather than as a page of their own. */
+.album .jgrid { --cell: clamp(5rem, 9vw, 7.5rem); }
+
+/* the Instagram handle of whoever is in the set */
+.credit {
+  font: 400 var(--t-sm)/1 var(--mono);
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+}
+.credit:hover,
+.credit:focus-visible { color: var(--signal); border-bottom-color: var(--signal); }
+
+/* Outbound link to the full feed, under the section plates. It borrows the
+   plates' glass and their hover gesture so it belongs to the stack, but the
+   type is larger, the rule down its left edge is the signal colour and the
+   mark leans out of the box - so it reads as leaving the site rather than
+   as a fifth section. */
+.more {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem var(--s2);
+  width: var(--plate);
+  margin-top: var(--s3);
+  padding: var(--s2) var(--s3);
+  text-decoration: none;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-left: 3px solid var(--signal);
+  border-radius: 2px;
+  background: rgb(10 12 14 / 0.46);
+  transform-origin: left center;
+  transition: transform var(--d2) var(--ease),
+              background-color var(--d2) var(--ease),
+              border-color var(--d2) var(--ease);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .more { backdrop-filter: blur(14px) saturate(1.2); }
+}
+.more__txt {
+  font: 600 var(--t-md)/1.1 var(--sans);
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.more__txt::after { content: "\00a0\2197"; color: var(--signal); }
+.more__at {
+  font: 400 var(--t-sm)/1 var(--mono);
+  color: color-mix(in oklab, var(--paper) 70%, transparent);
+  margin-left: auto;
+}
+.more:hover, .more:focus-visible {
+  transform: scale(1.035);
+  background: rgb(10 12 14 / 0.64);
+  border-color: rgb(255 255 255 / 0.45);
+  border-left-color: var(--signal);
+}
+@media (prefers-reduced-motion: reduce) { .more { transform: none; } }
+
+/* jump links at the top of the page, marked as you scroll past each section */
+.tag[aria-current="true"],
+.tag[aria-selected="true"] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* --- The reel page --------------------------------------------------------
+   The photography landing page: a full-bleed moving background with the four
+   sections floating bottom-left. No glass sheet here - the whole point is
+   that you see the footage, so the only opaque things on screen are the
+   masthead and the section plates.
+   -------------------------------------------------------------------------- */
+
+/* Column layout rather than subtracting the masthead's height from a
+   viewport unit. Subtraction is off by a pixel whenever the two round
+   differently, and that pixel is enough to make the page scrollable and
+   leave a sliver of bar hanging above the fold. Letting the main area take
+   the remaining space is exact at every aspect ratio. */
+.is-reel {
+  background: var(--graphite);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.reel {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: var(--graphite);
+}
+.reel__v {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Footage is unpredictable, and white type has to stay readable over all of
+   it: a graphite wash plus a stronger foot where the plates sit. */
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(12 14 16 / 0.72), rgb(12 14 16 / 0.12) 55%),
+    rgb(12 14 16 / 0.22);
+}
+
+/* The masthead over footage rather than paper: same bar, two tokens flipped.
+   The active link reads white here instead of near-black. */
+.masthead--over {
+  --nav-off: color-mix(in oklab, var(--paper) 68%, transparent);
+  --nav-on: #fff;
+  background: color-mix(in oklab, var(--graphite) 76%, transparent);
+  border-bottom-color: rgb(255 255 255 / 0.14);
+}
+.masthead--over .mark { color: var(--paper); }
+.masthead--over .mark span { color: color-mix(in oklab, var(--paper) 50%, transparent); }
+.masthead--over .nav { border-top-color: rgb(255 255 255 / 0.14); }
+.masthead--over .nav__menu {
+  background: color-mix(in oklab, var(--graphite) 95%, transparent);
+  border-color: rgb(255 255 255 / 0.18);
+}
+.masthead--over .nav__menu a { color: color-mix(in oklab, var(--paper) 80%, transparent); }
+.masthead--over .nav__menu a:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.1);
+}
+
+/* The hub. One screen exactly: the masthead is in flow above it, so its
+   height comes off here, and the plates are pinned to the bottom. If the
+   window is too short for them, it scrolls rather than clipping. */
+.reelpage {
+  /* One width for the plates and the Instagram line below them, so the
+     left column reads as a single block against the footage. */
+  --plate: min(100%, 30rem);
+  flex: 1 0 auto;
+  display: flex;
+  align-items: flex-end;
+  padding-block: var(--s4);
+}
+.reelpage__in { width: 100%; }
+
+/* Given room, the column takes a real share of the frame rather than
+   sitting in a narrow strip: these are the only controls on the page. */
+@media (min-width: 64rem) {
+  .reelpage { --plate: min(46vw, 52rem); }
+}
+
+.sections {
+  display: grid;
+  gap: var(--s2);
+  width: var(--plate);
+}
+
+/* --- Expanded section -----------------------------------------------------
+   A section opens here, over the reel, instead of sending you to another
+   page. One sticky bar per view and nothing sticky inside it, so there is
+   no second layer for a heading to collide with.
+   -------------------------------------------------------------------------- */
+
+html.js .view { display: none; }           /* no JS: every section just stacks */
+html.js .view.is-open { display: block; }
+html.js .is-reel.has-view .reelpage { display: none; }
+
+.view {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  width: calc(100% - var(--edge) * 2);
+  margin-inline: auto;
+  background: color-mix(in oklab, var(--paper) 96%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 9%, transparent);
+  animation: settle var(--d2) var(--ease) both;
+}
+@media (min-width: 64rem) {
+  .view { --edge: clamp(2rem, 5vw, 6rem); }
+}
+
+.view__bar {
+  position: sticky;
+  top: var(--head);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  padding: var(--s2) var(--gutter);
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.view__bar h2 {
+  font-size: var(--t-lg);
+  margin: 0 auto 0 0;
+}
+.view__body {
+  padding-block: var(--s3) var(--s5);
+}
+
+/* --- Films ----------------------------------------------------------------
+   Every card is landscape, whichever way the film was shot. The photographs
+   are justified by aspect ratio, but a mixed portrait/landscape grid of
+   films reads as a mistake rather than as a composition - so the cards are
+   a uniform 16:9 and the portrait posters crop to fit. The film itself is
+   never cropped: the player letterboxes it at its true shape.
+   Nothing but the poster is fetched until a card is clicked.
+   -------------------------------------------------------------------------- */
+
+.films {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--s3);
+}
+.film {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.film img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* A scrim under the title. A text-shadow alone is not enough: some of these
+   stills are a bright sky, and white type on them disappears. Sits above the
+   poster and below the badge and title, which carry z-index 1. */
+.film::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 55%;
+  background: linear-gradient(to top, rgb(8 9 10 / 0.8), rgb(8 9 10 / 0) 100%);
+  pointer-events: none;
+}
+.film__play,
+.film__meta { z-index: 1; }
+.film__play {
+  position: absolute;
+  inset: auto auto var(--s2) var(--s2);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgb(10 12 14 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  transition: background-color var(--d1) var(--ease), border-color var(--d1) var(--ease);
+}
+/* a triangle out of borders - no icon file, no font */
+.film__play::before {
+  content: "";
+  border: 0.42rem solid transparent;
+  border-left: 0.66rem solid #fff;
+  margin-left: 0.22rem;
+}
+.film:hover .film__play,
+.film:focus-visible .film__play {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+.film__meta {
+  position: absolute;
+  inset: auto var(--s2) var(--s2) calc(var(--s2) * 2 + 2.25rem);
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  text-align: left;
+}
+.film__name {
+  font: 600 var(--t-sm)/1.1 var(--sans);
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
+}
+.film__len {
+  font: 400 var(--t-xs)/1 var(--mono);
+  color: color-mix(in oklab, var(--paper) 75%, transparent);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
+  margin-left: auto;
+}
+
+/* --- The player -----------------------------------------------------------
+   One <dialog>, one <video>. The source is attached on open and torn down on
+   close, so leaving the player actually stops the download rather than
+   letting it buffer on in the background.
+   -------------------------------------------------------------------------- */
+
+.vb {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(96vw, 72rem);
+  max-width: none;
+  max-height: 94svh;
+  padding: 0;
+  border: 0;
+  background: var(--graphite);
+  color: var(--paper);
+  overflow: hidden;
+}
+.vb::backdrop { background: rgb(8 9 10 / 0.9); }
+/* contain, not cover: a portrait film letterboxes rather than being cropped
+   to the player's shape */
+.vb__v {
+  display: block;
+  width: 100%;
+  max-height: calc(94svh - 3.25rem);
+  object-fit: contain;
+  background: #000;
+}
+.vb__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+.vb__name { font: 600 var(--t-sm)/1 var(--sans); }
+.vb__bar .label { color: color-mix(in oklab, var(--paper) 62%, transparent); }
+.vb__close { margin-left: auto; }
+
+/* A glass plate per section. Square corners and a hairline edge, so it reads
+   as a plate laid on the footage rather than a floating pill. */
+.sect {
+  --p: 0;
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--s3);
+  text-decoration: none;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 2px;
+  /* Dark glass, not white. White type on a white tint disappears the moment
+     the footage behind it is bright - a sky, a wall, a headlight. Tinting
+     down instead keeps the contrast whatever is playing. */
+  background: rgb(10 12 14 / 0.46);
+  transform-origin: left center;
+  /* same pair the home-page panels move on, so the two read as one gesture */
+  transform: scale(calc(1 + var(--p) * 0.035));
+  transition: transform var(--d2) var(--ease), background-color var(--d2) var(--ease),
+              border-color var(--d2) var(--ease), box-shadow var(--d2) var(--ease);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .sect { backdrop-filter: blur(14px) saturate(1.2); }
+}
+.sect__name {
+  font: 600 var(--t-md)/1.05 var(--sans);
+  letter-spacing: -0.015em;
+  color: var(--paper);
+}
+.sect__meta {
+  font: 400 var(--t-xs)/1 var(--mono);
+  color: color-mix(in oklab, var(--paper) calc(52% + var(--p) * 38%), transparent);
+  transition: color var(--d2) var(--ease);
+}
+
+/* Bigger targets once there is height to spend on them. Held back below
+   this so five plates and the Instagram line still clear a phone screen
+   without scrolling. */
+@media (min-width: 64rem) {
+  .sect { padding: var(--s3) var(--s4); }
+  .sect__name { font-size: var(--t-lg); }
+  .sect__meta { font-size: var(--t-sm); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sect:hover, .sect:focus-visible { --p: 1; }
+}
+.sect:focus-visible { --p: 1; }       /* keyboard gets it on every device */
+.sect:hover, .sect:focus-visible {
+  background: rgb(10 12 14 / 0.62);
+  border-color: rgb(255 255 255 / 0.5);
+  box-shadow: 0 1.25rem 2.5rem -1rem rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sect { transform: none; }
+}
+
+/* --- Back out of the gallery ----------------------------------------------
+   Sits first in the sticky bar, so it is on screen the whole way down rather
+   than only at the top where you no longer need it. */
+/* Part of the bar, not a button sitting on top of it. The weight comes from
+   the size of the arrow and the rule dividing it from the title, rather
+   than from a filled box - so it reads as the bar's left end and still
+   carries more presence than the old chip did. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 0.35em;
+  font: 600 var(--t-md)/1 var(--sans);
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--rule);
+  border-radius: 0;
+  /* flush with the bar's own gutter on the left, so it sits in the page
+     rather than floating in it */
+  padding: var(--s1) var(--s3) var(--s1) 0;
+  white-space: nowrap;
+  transition: color var(--d1) var(--ease);
+}
+.back::before {
+  content: "\2190";
+  font-size: 1.65em;
+  font-weight: 400;
+  line-height: 0.7;
+  transition: transform var(--d2) var(--ease);
+}
+.back:hover, .back:focus-visible { color: var(--signal); }
+.back:hover::before,
+.back:focus-visible::before { transform: translate3d(-0.3rem, 0, 0); }
+
+/* --- Fast travel ----------------------------------------------------------
+   The division list rides under the masthead for the whole page, so you can
+   jump straight back to Street from the bottom of Motorsports without
+   scrolling. The same observer that marks the current division (setindex)
+   keeps it doubling as a position indicator: the filled tag is where you are.
+   -------------------------------------------------------------------------- */
+
+body[data-page="photography"] { --jump: 3.1rem; }
+
+.jump {
+  position: sticky;
+  top: var(--head);
+  z-index: 30;
+  gap: var(--s1) var(--s2);
+  /* full-bleed across the sheet so nothing slides past in the gutters */
+  margin-inline: calc(var(--gutter) * -1);
+  padding: var(--s2) var(--gutter);
+  /* Solid, not glass. Two sticky layers overlap while the upper one is being
+     pushed out by the end of its own section, and anything translucent here
+     lets the departing title ghost through the bar on its way past. */
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* One row, always. Wrapping to a second line would both eat a phone screen
+   and make --jump a lie, which every anchor offset depends on. Safe to
+   scroll here, unlike the masthead, because nothing in this bar drops down. */
+@media (max-width: 46rem) {
+  .jump {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .jump::-webkit-scrollbar { display: none; }
+}
+
+/* Each division's own title sticks underneath it while you are inside that
+   division, so you always know which one you are in. Wide screens only: on a
+   phone the divisions are folded shut, so there is nothing long to get lost
+   in and a second sticky bar would just eat the screen. */
+@media (min-width: 64rem) {
+  .pset__head {
+    position: sticky;
+    top: calc(var(--head) + var(--jump));
+    z-index: 20;
+    background: color-mix(in oklab, var(--paper) 92%, transparent);
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .pset__head { backdrop-filter: saturate(1.3) blur(10px); }
+  }
+}
+
+/* --- Folding divisions ----------------------------------------------------
+   On a wide screen all three divisions are simply open and there is no
+   toggle at all - the fold does not exist. Narrow down and each one
+   collapses to its head, so all three fit on one screen and you can see
+   what is here before choosing where to go.
+
+   The collapsed state is gated on html.js: with JS off nothing can be
+   reopened, so nothing gets closed in the first place.
+   -------------------------------------------------------------------------- */
+
+.fold__btn {
+  display: none;
+  background: none;
+  border: 0;
+  padding: var(--s1);
+  margin: 0;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.fold__ico {
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translate(-0.1rem, -0.1rem);   /* points down */
+  transition: transform var(--d1) var(--ease);
+}
+
+@media (max-width: 63.99rem) {
+  html.js .fold__btn { display: block; }
+  html.js .fold[data-open="false"] .fold__body { display: none; }
+  html.js .fold[data-open="true"] .fold__ico {
+    transform: rotate(225deg) translate(-0.1rem, -0.1rem);
+  }
+  /* the whole head is the hit target, not just the little chevron */
+  html.js .fold > .pset__head {
+    position: relative;
+    cursor: pointer;
+    padding-right: var(--s4);
+  }
+  /* pinned, so it sits in the same place on every division instead of
+     wrapping to wherever the note and the count happen to leave room */
+  html.js .fold__btn {
+    position: absolute;
+    top: 0.15rem;
+    right: 0;
+  }
+  html.js .fold__btn::after { content: ""; position: absolute; inset: 0; }
+  /* a closed division is just a title: drop the rule that implied content */
+  html.js .fold[data-open="false"] > .pset__head { border-bottom-color: transparent; }
+}
+
+/* --- Lightbox -------------------------------------------------------------
+   A native <dialog>, so focus trapping, Esc and inertness come free. The
+   full-size file is only fetched when a tile is opened. */
+
+.lb {
+  /* centred explicitly: overriding the UA's max-width also defeats the
+     auto-margin centring it relies on */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(96vw, 78rem);
+  max-width: none;
+  max-height: 94svh;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--graphite);
+  color: var(--bone);
+  overflow: hidden;
+}
+.lb::backdrop { background: rgb(12 13 15 / 0.88); }
+.lb[open] { animation: settle var(--d2) var(--ease); }
+
+.lb__media {
+  display: grid;
+  place-items: center;
+  max-height: 80svh;
+  min-height: 14rem;
+  overflow: hidden;
+}
+.lb__media .ph { width: 100%; height: 60svh; }
+.lb__media img,
+.lb__media video { max-height: 80svh; width: auto; max-width: 100%; }
+
+.lb__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+.lb__cap { flex: 1 1 auto; min-width: 0; }
+.lb .label { color: inherit; opacity: 0.75; }
+.lb__count { white-space: nowrap; }
+
+@media (max-width: 40rem) {
+  .lb__bar { flex-wrap: wrap; }
+  .lb__cap { order: 3; flex-basis: 100%; }
+}
+.lb .step { color: var(--bone); border-color: rgb(255 255 255 / 0.22); }
+.lb .step:hover:not(:disabled) { color: var(--paper); border-color: var(--bone); }
+
+.step {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: none;
+  cursor: pointer;
+  color: var(--ink-2);
+  transition:
+    border-color var(--d1) var(--ease),
+    color var(--d1) var(--ease),
+    transform var(--d1) var(--ease);
+}
+.step:hover:not(:disabled) {
+  border-color: var(--ink); color: var(--ink); transform: translateY(-1px);
+}
+.step:disabled { opacity: 0.35; cursor: default; }
+
+/* --------------------------------------------------------------------------
+   Set index — fixed list of photography sets, active one marked by the
+   same observer that powers reveals.
+   -------------------------------------------------------------------------- */
+
+.setindex { display: grid; gap: var(--s1); margin-top: var(--s3); }
+.setindex a {
+  font: 400 var(--t-xs)/1.9 var(--mono);
+  color: var(--ink-3);
+  display: flex;
+  gap: 0.75em;
+  transition: color var(--d1) var(--ease);
+}
+.setindex a::before {
+  content: "";
+  align-self: center;
+  width: 0.9rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform var(--d2) var(--ease);
+}
+.setindex a:hover { color: var(--ink); }
+.setindex a[aria-current="true"] { color: var(--signal); }
+.setindex a[aria-current="true"]::before,
+.setindex a:hover::before { transform: scaleX(1); }
+
+/* --------------------------------------------------------------------------
+   Entries — software projects / education rows. Rows and rules, not cards.
+   -------------------------------------------------------------------------- */
+
+.entry { padding-block: var(--s3); border-top: 1px solid var(--rule); }
+.entry:first-child { border-top: 0; }
+.entry__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  align-items: baseline;
+}
+.entry__body { margin-top: var(--s2); max-width: 56ch; color: var(--ink-2); }
+.entry__body p + p { margin-top: var(--s2); }
+
+/* --------------------------------------------------------------------------
+   Placeholder plate — stands in for photographs and screenshots in this
+   build, and is deliberately ugly enough that it cannot ship by accident.
+   -------------------------------------------------------------------------- */
+
+.ph {
+  position: relative;
+  aspect-ratio: var(--ar, 3 / 2);
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.ph::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 7px,
+    color-mix(in oklab, var(--rule) 55%, transparent) 7px 8px
+  );
+  opacity: 0.45;
+}
+.ph > span {
+  position: relative;
+  font: 400 var(--t-xs)/1 var(--mono);
+  color: var(--ink-3);
+  background: var(--paper);
+  padding: 0.4em 0.7em;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+/* the plane's placeholder label sits at the top so it can't collide with the
+   panel's own type, which is anchored to the bottom */
+.panel .ph {
+  border: 0;
+  border-radius: 0;
+  height: 100%;
+  background: transparent;
+  place-items: start center;
+  padding-top: var(--s3);
+}
+.panel .ph::before { opacity: 0.18; }
+.panel .ph > span { background: transparent; border-color: currentColor; color: inherit; opacity: 0.5; }
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.foot {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--s5) var(--s4);
+  margin-top: var(--s5);
+}
+.foot__in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s4);
+  align-items: flex-end;
+}
+.foot__links { display: flex; gap: var(--s3); flex-wrap: wrap; }
+.foot h3 { max-width: 20ch; }
+
+/* a single accented word, used once per page at most */
+.sig { color: var(--signal); }

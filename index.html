@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Bavdaz &mdash; software &amp; photography</title>
+<meta name="description" content="Pedro Bavdaz, software engineer working at the hardware/software boundary. Embedded systems, test automation, and photography.">
+<meta name="theme-color" content="#f2efe8">
+<script>var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.dataset.booted)d.classList.remove("js")},1200)</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/app.js" defer></script>
+</head>
+
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Background photograph for this page. One <img>, so it gets srcset and a
+     phone downloads the small file. Swap the src for your own; README has the
+     full <picture> block with AVIF. Behind the glass sheet below. -->
+<div class="bg" aria-hidden="true">
+  <img src="assets/img/bg/placeholder.svg" alt="" decoding="async"
+       data-page-bg="home">
+</div>
+
+<div class="sheet">
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="mark" href="index.html">Pedro Bavdaz<span>&ensp;/&ensp;resume</span></a>
+    <nav class="nav" aria-label="Sections">
+      <div class="nav__item" data-behavior="menu">
+        <a data-nav="photography" href="photography.html">Photography</a>
+        <div class="nav__menu">
+          <a href="photography.html#street">Street</a>
+          <a href="photography.html#landscapes">Landscapes</a>
+          <a href="photography.html#motorsports">Motorsports</a>
+          <a href="photography.html#personal">Personal</a>
+          <a href="photography.html#videography">Videography</a>
+        </div>
+      </div>
+      <div class="nav__item" data-behavior="menu">
+        <a data-nav="software" href="software.html">Software</a>
+        <div class="nav__menu">
+          <a href="software.html#projects">Projects</a>
+          <a href="software.html#jobs">Jobs</a>
+        </div>
+      </div>
+      <a data-nav="education" href="education.html">Education</a>
+      <a data-nav="about" href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== Intro ========================================================= -->
+  <section class="wrap intro">
+    <div class="grid">
+
+      <div class="intro__name">
+        <p class="label" data-reveal="up">Conroe, TX &middot; open to relocation &middot; software engineer</p>
+        <h1 data-reveal="mask" style="--i:1">Pedro Bavdaz</h1>
+      </div>
+
+      <div class="intro__body stack">
+        <p class="lead" data-reveal="up" style="--i:2">
+          I work where software meets hardware &mdash; bringing up microcontroller
+          boards, writing the Python that tests them, and building the pipelines
+          that ship the result.
+        </p>
+        <p class="measure dim" data-reveal="up" style="--i:3">
+          Three years of it, on the bench and in Linux. Right now I'm building
+          Tiny Machines Lab, a K&ndash;12 STEM platform where students program real
+          hardware. The other half of this site is what I point a camera at.
+        </p>
+      </div>
+
+      <figure class="intro__shot" data-reveal="up" style="--i:4">
+        <div class="ph" style="--ar: 4 / 5"><span>portrait &mdash; 4:5</span></div>
+        <figcaption class="label" style="margin-top: var(--s2)">[ swap in a photo of yourself ]</figcaption>
+      </figure>
+
+      <div class="intro__meta row" data-reveal="up" style="--i:5">
+        <span class="tag">Python</span>
+        <span class="tag">C/C++</span>
+        <span class="tag">Raspberry Pi Pico</span>
+        <span class="tag">Linux</span>
+        <span class="tag">React &amp; Electron</span>
+        <a class="tag link" href="mailto:pedrobavdaz@gmail.com">pedrobavdaz@gmail.com</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== The split ===================================================== -->
+  <section class="split" data-behavior="split" aria-label="Choose a side">
+
+    <a class="panel panel--sw" href="software.html" data-panel>
+      <div class="panel__plane" aria-hidden="true">
+        <div class="ph"><span>a board on the bench, or the platform UI</span></div>
+      </div>
+      <p class="label panel__label">01 &nbsp;/&nbsp; built</p>
+      <h2 class="panel__title">Software</h2>
+      <p class="panel__note">
+        Embedded bring-up, test automation, and the K&ndash;12 robotics platform I
+        founded and shipped.
+      </p>
+      <span class="panel__go">projects &amp; roles</span>
+    </a>
+
+    <a class="panel panel--ph" href="photography.html" data-panel>
+      <div class="panel__plane" aria-hidden="true">
+        <div class="ph"><span>a frame you'd lead with</span></div>
+      </div>
+      <p class="label panel__label">02 &nbsp;/&nbsp; seen</p>
+      <h2 class="panel__title">Photography</h2>
+      <p class="panel__note">Motorsports, travel and street &mdash; all of it in one grid.</p>
+      <span class="panel__go">motorsports, travel, street</span>
+    </a>
+
+  </section>
+
+  <!-- ===== Currently ===================================================== -->
+  <section class="wrap section">
+    <div class="ledger ledger--flat">
+      <div class="ledger__aside">
+        <p class="label" data-reveal="up">currently</p>
+        <h3 class="ledger__title" data-reveal="up" style="--i:1">Where things stand</h3>
+      </div>
+      <div class="ledger__main">
+
+        <div class="entry" data-reveal="up">
+          <div class="entry__head">
+            <h4>Founder &amp; Lead Software Engineer, Tiny Machines Lab</h4>
+            <span class="num">2026&mdash;</span>
+          </div>
+          <div class="entry__body">
+            <p>
+              A K&ndash;12 STEM learning platform: instructors build interactive
+              robotics lectures, students program real hardware in visual blocks
+              or Python. Built end to end, now in use in classrooms.
+            </p>
+          </div>
+        </div>
+
+        <div class="entry" data-reveal="up" style="--i:1">
+          <div class="entry__head">
+            <h4>Running a Linux homelab</h4>
+            <span class="num">ongoing</span>
+          </div>
+          <div class="entry__body">
+            <p>
+              An Ubuntu server hosting three game servers (~10 concurrent
+              players), two websites, and my startup's dashboard. I handle the
+              configuration, the maintenance and the crash troubleshooting.
+            </p>
+          </div>
+        </div>
+
+        <div class="entry" data-reveal="up" style="--i:2">
+          <div class="entry__head">
+            <h4>Open to roles</h4>
+            <span class="num">relocation ok</span>
+          </div>
+          <div class="entry__body">
+            <p>
+              Embedded systems, test and automation, or anywhere the firmware and
+              the tooling have to be understood by the same person.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <p class="label" data-reveal="up">get in touch</p>
+      <h3 data-reveal="up" style="--i:1">Say hello, or ask for the <span class="sig">resume</span>.</h3>
+    </div>
+    <div class="foot__links label">
+      <a class="link" href="mailto:pedrobavdaz@gmail.com">Email</a>
+      <a class="link" href="https://github.com/PedroBavdaz">GitHub</a>
+      <a class="link" href="about.html">About</a>
+      <span>&copy; <span data-year>2026</span> Pedro Bavdaz</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /.sheet -->
+
+</body>
+</html>

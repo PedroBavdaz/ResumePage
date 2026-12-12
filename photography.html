@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography &mdash; Pedro Bavdaz</title>
+<meta name="description" content="Street, landscapes, motorsports and personal photography by Pedro Bavdaz.">
+<meta name="theme-color" content="#14181b">
+<script>var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.dataset.booted)d.classList.remove("js")},1200)</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/app.js" defer></script>
+</head>
+
+<body data-page="photography" class="is-reel" data-behavior="views">
+<a class="skip" href="#sections">Skip to the sections</a>
+
+<!-- Background reel.
+     The poster is a real photograph, so the page is complete before a single
+     byte of video arrives - and on a phone, on save-data, or under reduced
+     motion the video is never fetched at all and the poster simply is the
+     page.
+
+     TO ADD THE VIDEO: put the files in assets/video/ and fill in the two
+     empty attributes below -
+         data-mp4="assets/video/reel.mp4"
+     They are deliberately empty until then: naming a file that is not there
+     would make every visit fetch a 404. See the README for what to export. -->
+<div class="reel" aria-hidden="true">
+  <video class="reel__v" data-behavior="reel"
+         poster="assets/img/bg/reel-poster.jpg"
+         muted loop playsinline preload="none"
+         data-mp4="assets/video/reel.mp4"
+         data-mp4-sm="assets/video/reel-sm.mp4"></video>
+</div>
+
+<header class="masthead masthead--over">
+  <div class="wrap masthead__in">
+    <a class="mark" href="index.html">Pedro Bavdaz<span>&ensp;/&ensp;resume</span></a>
+    <nav class="nav" aria-label="Sections">
+      <div class="nav__item" data-behavior="menu">
+        <a data-nav="photography" href="photography.html">Photography</a>
+        <div class="nav__menu">
+          <a href="photography.html#street">Street</a>
+          <a href="photography.html#landscapes">Landscapes</a>
+          <a href="photography.html#motorsports">Motorsports</a>
+          <a href="photography.html#personal">Personal</a>
+          <a href="photography.html#videography">Videography</a>
+        </div>
+      </div>
+      <div class="nav__item" data-behavior="menu">
+        <a data-nav="software" href="software.html">Software</a>
+        <div class="nav__menu">
+          <a href="software.html#projects">Projects</a>
+          <a href="software.html#jobs">Jobs</a>
+        </div>
+      </div>
+      <a data-nav="education" href="education.html">Education</a>
+      <a data-nav="about" href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- The hub: four plates on the footage. Each one opens its section in
+     place, over the reel, rather than navigating anywhere. -->
+<main class="reelpage">
+  <div class="wrap reelpage__in">
+    <nav class="sections" id="sections" aria-label="Photography sections">
+      <a class="sect" href="#videography">
+        <span class="sect__name">Videography</span>
+        <span class="sect__meta">12 films</span>
+      </a>
+      <a class="sect" href="#street">
+        <span class="sect__name">Street</span>
+        <span class="sect__meta">18 frames</span>
+      </a>
+      <a class="sect" href="#landscapes">
+        <span class="sect__name">Landscapes</span>
+        <span class="sect__meta">20 frames</span>
+      </a>
+      <a class="sect" href="#motorsports">
+        <span class="sect__name">Motorsports</span>
+        <span class="sect__meta">103 frames &middot; stills &amp; rollers</span>
+      </a>
+      <a class="sect" href="#personal">
+        <span class="sect__name">Personal</span>
+        <span class="sect__meta">coming</span>
+      </a>
+    </nav>
+
+    <a class="more" href="https://www.instagram.com/not.slavko/"
+       target="_blank" rel="noopener noreferrer">
+      <span class="more__txt">More on my Instagram</span>
+      <span class="more__at">@not.slavko</span>
+    </a>
+  </div>
+</main>
+
+<!-- VIEWS:START - everything between these two markers is written by
+     tools\build-photography.ps1 from assets/img/manifest.json. Edit the
+     Instagram handles here if you like, but re-apply them after a rebuild. -->
+
+<section class="view" id="street" data-behavior="gallery" aria-label="Street">
+  <div class="view__bar">
+    <a class="back" href="#">Back</a>
+    <h2>Street</h2>
+    <span class="label">18 frames</span>
+  </div>
+  <div class="view__body wrap">
+    <div class="jgrid">
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-01.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-01.jpg" width="2000" height="1333" alt="Street photograph 1" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-02.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-02.jpg" width="1333" height="2000" alt="Street photograph 2" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-03.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-03.jpg" width="1333" height="2000" alt="Street photograph 3" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-04.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-04.jpg" width="1333" height="2000" alt="Street photograph 4" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-05.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-05.jpg" width="1333" height="2000" alt="Street photograph 5" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-06.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-06.jpg" width="1333" height="2000" alt="Street photograph 6" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-07.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-07.jpg" width="1333" height="2000" alt="Street photograph 7" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-08.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-08.jpg" width="2000" height="1333" alt="Street photograph 8" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-09.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-09.jpg" width="2000" height="1333" alt="Street photograph 9" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-10.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-10.jpg" width="1333" height="2000" alt="Street photograph 10" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-11.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-11.jpg" width="2000" height="1333" alt="Street photograph 11" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-12.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-12.jpg" width="2000" height="1333" alt="Street photograph 12" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-13.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-13.jpg" width="1333" height="2000" alt="Street photograph 13" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-14.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-14.jpg" width="1333" height="2000" alt="Street photograph 14" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-15.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-15.jpg" width="1333" height="2000" alt="Street photograph 15" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-16.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-16.jpg" width="2000" height="1333" alt="Street photograph 16" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-17.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-17.jpg" width="2000" height="1333" alt="Street photograph 17" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/street/full/street-18.jpg" data-caption="[ city, year ]"><img src="assets/img/gallery/street/thumb/street-18.jpg" width="1333" height="2000" alt="Street photograph 18" loading="lazy" decoding="async"><span class="tile__cap">[ city, year ]</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="landscapes" data-behavior="gallery" aria-label="Landscapes">
+  <div class="view__bar">
+    <a class="back" href="#">Back</a>
+    <h2>Landscapes</h2>
+    <span class="label">20 frames</span>
+  </div>
+  <div class="view__body wrap">
+    <div class="jgrid">
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-01.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-01.jpg" width="2000" height="1333" alt="Landscape 1" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-02.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-02.jpg" width="2000" height="1333" alt="Landscape 2" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-03.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-03.jpg" width="1333" height="2000" alt="Landscape 3" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-04.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-04.jpg" width="1333" height="2000" alt="Landscape 4" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-05.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-05.jpg" width="2000" height="1333" alt="Landscape 5" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-06.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-06.jpg" width="2000" height="1333" alt="Landscape 6" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-07.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-07.jpg" width="2000" height="1333" alt="Landscape 7" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-08.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-08.jpg" width="2000" height="1333" alt="Landscape 8" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-09.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-09.jpg" width="2000" height="1333" alt="Landscape 9" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-10.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-10.jpg" width="2000" height="1333" alt="Landscape 10" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-11.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-11.jpg" width="2000" height="1333" alt="Landscape 11" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-12.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-12.jpg" width="2000" height="1333" alt="Landscape 12" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-13.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-13.jpg" width="2000" height="1333" alt="Landscape 13" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-14.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-14.jpg" width="2000" height="1333" alt="Landscape 14" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-15.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-15.jpg" width="2000" height="1333" alt="Landscape 15" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-16.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-16.jpg" width="1333" height="2000" alt="Landscape 16" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-17.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-17.jpg" width="2000" height="1333" alt="Landscape 17" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-18.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-18.jpg" width="1333" height="2000" alt="Landscape 18" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-19.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-19.jpg" width="1333" height="2000" alt="Landscape 19" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+      <button class="tile" type="button" data-full="assets/img/gallery/landscapes/full/landscape-20.jpg" data-caption="[ place, year ]"><img src="assets/img/gallery/landscapes/thumb/landscape-20.jpg" width="2000" height="1333" alt="Landscape 20" loading="lazy" decoding="async"><span class="tile__cap">[ place, year ]</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="motorsports" data-behavior="gallery" aria-label="Motorsports">
+  <div class="view__bar">
+    <a class="back" href="#">Back</a>
+    <h2>Motorsports</h2>
+    <span class="label">103 frames</span>
+  </div>
+  <div class="view__body wrap">
+    <div class="tabs" data-behavior="tabs">
+      <div class="tabs__bar" role="tablist" aria-label="Motorsports albums">
+        <button class="tab" type="button" role="tab" id="tab-stills" aria-controls="panel-stills" aria-selected="true">Stills</button>
+        <button class="tab" type="button" role="tab" id="tab-rollers" aria-controls="panel-rollers" aria-selected="false">Rollers</button>
+      </div>
+
+      <div class="tabs__panel" id="panel-stills" role="tabpanel" aria-labelledby="tab-stills">
+        <!-- Two levels of the same idea: each album is a collage of its own
+             frames, and the albums themselves tile across the page. Each
+             collage is its own lightbox group, so the arrows walk one
+             person and stop. -->
+        <div class="albums">
+          <section class="album">
+            <div class="album__head">
+              <h3>Angel</h3>
+              <!-- swap this span for: <a class="credit" href="https://www.instagram.com/HANDLE/" target="_blank" rel="noopener noreferrer">@HANDLE</a> -->
+              <span class="credit">[ @handle ]</span>
+              <span class="label">06</span>
+            </div>
+            <div class="jgrid" style="--cols:3">
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/angel/full/angel-01.jpg" data-caption="Angel 01"><img src="assets/img/gallery/motorsports/stills/angel/thumb/angel-01.jpg" width="1333" height="2000" alt="Angel, frame 1" loading="lazy" decoding="async"><span class="tile__cap">Angel 01</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/angel/full/angel-02.jpg" data-caption="Angel 02"><img src="assets/img/gallery/motorsports/stills/angel/thumb/angel-02.jpg" width="2000" height="1333" alt="Angel, frame 2" loading="lazy" decoding="async"><span class="tile__cap">Angel 02</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/angel/full/angel-03.jpg" data-caption="Angel 03"><img src="assets/img/gallery/motorsports/stills/angel/thumb/angel-03.jpg" width="2000" height="1334" alt="Angel, frame 3" loading="lazy" decoding="async"><span class="tile__cap">Angel 03</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/angel/full/angel-04.jpg" data-caption="Angel 04"><img src="assets/img/gallery/motorsports/stills/angel/thumb/angel-04.jpg" width="1333" height="2000" alt="Angel, frame 4" loading="lazy" decoding="async"><span class="tile__cap">Angel 04</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/angel/full/angel-05.jpg" data-caption="Angel 05"><img src="assets/img/gallery/motorsports/stills/angel/thumb/angel-05.jpg" width="2000" height="1333" alt="Angel, frame 5" loading="lazy" decoding="async"><span class="tile__cap">Angel 05</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/angel/full/angel-06.jpg" data-caption="Angel 06"><img src="assets/img/gallery/motorsports/stills/angel/thumb/angel-06.jpg" width="2000" height="1333" alt="Angel, frame 6" loading="lazy" decoding="async"><span class="tile__cap">Angel 06</span></button>
+            </div>
+          </section>
+          <section class="album">
+            <div class="album__head">
+              <h3>Gabe</h3>
+              <!-- swap this span for: <a class="credit" href="https://www.instagram.com/HANDLE/" target="_blank" rel="noopener noreferrer">@HANDLE</a> -->
+              <span class="credit">[ @handle ]</span>
+              <span class="label">08</span>
+            </div>
+            <div class="jgrid" style="--cols:4">
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/gabe/full/gabe-01.jpg" data-caption="Gabe 01"><img src="assets/img/gallery/motorsports/stills/gabe/thumb/gabe-01.jpg" width="1333" height="2000" alt="Gabe, frame 1" loading="lazy" decoding="async"><span class="tile__cap">Gabe 01</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/gabe/full/gabe-02.jpg" data-caption="Gabe 02"><img src="assets/img/gallery/motorsports/stills/gabe/thumb/gabe-02.jpg" width="1333" height="2000" alt="Gabe, frame 2" loading="lazy" decoding="async"><span class="tile__cap">Gabe 02</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/gabe/full/gabe-03.jpg" data-caption="Gabe 03"><img src="assets/img/gallery/motorsports/stills/gabe/thumb/gabe-03.jpg" width="1333" height="2000" alt="Gabe, frame 3" loading="lazy" decoding="async"><span class="tile__cap">Gabe 03</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/gabe/full/gabe-04.jpg" data-caption="Gabe 04"><img src="assets/img/gallery/motorsports/stills/gabe/thumb/gabe-04.jpg" width="1333" height="2000" alt="Gabe, frame 4" loading="lazy" decoding="async"><span class="tile__cap">Gabe 04</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/gabe/full/gabe-05.jpg" data-caption="Gabe 05"><img src="assets/img/gallery/motorsports/stills/gabe/thumb/gabe-05.jpg" width="1333" height="2000" alt="Gabe, frame 5" loading="lazy" decoding="async"><span class="tile__cap">Gabe 05</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/gabe/full/gabe-06.jpg" data-caption="Gabe 06"><img src="assets/img/gallery/motorsports/stills/gabe/thumb/gabe-06.jpg" width="1333" height="2000" alt="Gabe, frame 6" loading="lazy" decoding="async"><span class="tile__cap">Gabe 06</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/gabe/full/gabe-07.jpg" data-caption="Gabe 07"><img src="assets/img/gallery/motorsports/stills/gabe/thumb/gabe-07.jpg" width="1333" height="2000" alt="Gabe, frame 7" loading="lazy" decoding="async"><span class="tile__cap">Gabe 07</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/gabe/full/gabe-08.jpg" data-caption="Gabe 08"><img src="assets/img/gallery/motorsports/stills/gabe/thumb/gabe-08.jpg" width="1333" height="2000" alt="Gabe, frame 8" loading="lazy" decoding="async"><span class="tile__cap">Gabe 08</span></button>
+            </div>
+          </section>
+          <section class="album">
+            <div class="album__head">
+              <h3>Jah</h3>
+              <!-- swap this span for: <a class="credit" href="https://www.instagram.com/HANDLE/" target="_blank" rel="noopener noreferrer">@HANDLE</a> -->
+              <span class="credit">[ @handle ]</span>
+              <span class="label">07</span>
+            </div>
+            <div class="jgrid" style="--cols:4">
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jah/full/jah-01.jpg" data-caption="Jah 01"><img src="assets/img/gallery/motorsports/stills/jah/thumb/jah-01.jpg" width="1333" height="2000" alt="Jah, frame 1" loading="lazy" decoding="async"><span class="tile__cap">Jah 01</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jah/full/jah-02.jpg" data-caption="Jah 02"><img src="assets/img/gallery/motorsports/stills/jah/thumb/jah-02.jpg" width="1333" height="2000" alt="Jah, frame 2" loading="lazy" decoding="async"><span class="tile__cap">Jah 02</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jah/full/jah-03.jpg" data-caption="Jah 03"><img src="assets/img/gallery/motorsports/stills/jah/thumb/jah-03.jpg" width="1333" height="2000" alt="Jah, frame 3" loading="lazy" decoding="async"><span class="tile__cap">Jah 03</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jah/full/jah-04.jpg" data-caption="Jah 04"><img src="assets/img/gallery/motorsports/stills/jah/thumb/jah-04.jpg" width="1333" height="2000" alt="Jah, frame 4" loading="lazy" decoding="async"><span class="tile__cap">Jah 04</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jah/full/jah-05.jpg" data-caption="Jah 05"><img src="assets/img/gallery/motorsports/stills/jah/thumb/jah-05.jpg" width="1333" height="2000" alt="Jah, frame 5" loading="lazy" decoding="async"><span class="tile__cap">Jah 05</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jah/full/jah-06.jpg" data-caption="Jah 06"><img src="assets/img/gallery/motorsports/stills/jah/thumb/jah-06.jpg" width="1333" height="2000" alt="Jah, frame 6" loading="lazy" decoding="async"><span class="tile__cap">Jah 06</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jah/full/jah-07.jpg" data-caption="Jah 07"><img src="assets/img/gallery/motorsports/stills/jah/thumb/jah-07.jpg" width="1333" height="2000" alt="Jah, frame 7" loading="lazy" decoding="async"><span class="tile__cap">Jah 07</span></button>
+            </div>
+          </section>
+          <section class="album">
+            <div class="album__head">
+              <h3>Jorge</h3>
+              <!-- swap this span for: <a class="credit" href="https://www.instagram.com/HANDLE/" target="_blank" rel="noopener noreferrer">@HANDLE</a> -->
+              <span class="credit">[ @handle ]</span>
+              <span class="label">06</span>
+            </div>
+            <div class="jgrid" style="--cols:3">
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jorge/full/jorge-01.jpg" data-caption="Jorge 01"><img src="assets/img/gallery/motorsports/stills/jorge/thumb/jorge-01.jpg" width="2000" height="1333" alt="Jorge, frame 1" loading="lazy" decoding="async"><span class="tile__cap">Jorge 01</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jorge/full/jorge-02.jpg" data-caption="Jorge 02"><img src="assets/img/gallery/motorsports/stills/jorge/thumb/jorge-02.jpg" width="2000" height="1333" alt="Jorge, frame 2" loading="lazy" decoding="async"><span class="tile__cap">Jorge 02</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jorge/full/jorge-03.jpg" data-caption="Jorge 03"><img src="assets/img/gallery/motorsports/stills/jorge/thumb/jorge-03.jpg" width="2000" height="1333" alt="Jorge, frame 3" loading="lazy" decoding="async"><span class="tile__cap">Jorge 03</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jorge/full/jorge-04.jpg" data-caption="Jorge 04"><img src="assets/img/gallery/motorsports/stills/jorge/thumb/jorge-04.jpg" width="2000" height="1333" alt="Jorge, frame 4" loading="lazy" decoding="async"><span class="tile__cap">Jorge 04</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jorge/full/jorge-05.jpg" data-caption="Jorge 05"><img src="assets/img/gallery/motorsports/stills/jorge/thumb/jorge-05.jpg" width="2000" height="1333" alt="Jorge, frame 5" loading="lazy" decoding="async"><span class="tile__cap">Jorge 05</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jorge/full/jorge-06.jpg" data-caption="Jorge 06"><img src="assets/img/gallery/motorsports/stills/jorge/thumb/jorge-06.jpg" width="2000" height="1333" alt="Jorge, frame 6" loading="lazy" decoding="async"><span class="tile__cap">Jorge 06</span></button>
+            </div>
+          </section>
+          <section class="album">
+            <div class="album__head">
+              <h3>JP</h3>
+              <!-- swap this span for: <a class="credit" href="https://www.instagram.com/HANDLE/" target="_blank" rel="noopener noreferrer">@HANDLE</a> -->
+              <span class="credit">[ @handle ]</span>
+              <span class="label">06</span>
+            </div>
+            <div class="jgrid" style="--cols:3">
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jp/full/jp-01.jpg" data-caption="JP 01"><img src="assets/img/gallery/motorsports/stills/jp/thumb/jp-01.jpg" width="1500" height="2000" alt="JP, frame 1" loading="lazy" decoding="async"><span class="tile__cap">JP 01</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jp/full/jp-02.jpg" data-caption="JP 02"><img src="assets/img/gallery/motorsports/stills/jp/thumb/jp-02.jpg" width="1500" height="2000" alt="JP, frame 2" loading="lazy" decoding="async"><span class="tile__cap">JP 02</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jp/full/jp-03.jpg" data-caption="JP 03"><img src="assets/img/gallery/motorsports/stills/jp/thumb/jp-03.jpg" width="1500" height="2000" alt="JP, frame 3" loading="lazy" decoding="async"><span class="tile__cap">JP 03</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jp/full/jp-04.jpg" data-caption="JP 04"><img src="assets/img/gallery/motorsports/stills/jp/thumb/jp-04.jpg" width="1500" height="2000" alt="JP, frame 4" loading="lazy" decoding="async"><span class="tile__cap">JP 04</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jp/full/jp-05.jpg" data-caption="JP 05"><img src="assets/img/gallery/motorsports/stills/jp/thumb/jp-05.jpg" width="1500" height="2000" alt="JP, frame 5" loading="lazy" decoding="async"><span class="tile__cap">JP 05</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jp/full/jp-06.jpg" data-caption="JP 06"><img src="assets/img/gallery/motorsports/stills/jp/thumb/jp-06.jpg" width="1500" height="2000" alt="JP, frame 6" loading="lazy" decoding="async"><span class="tile__cap">JP 06</span></button>
+            </div>
+          </section>
+          <section class="album">
+            <div class="album__head">
+              <h3>Jules</h3>
+              <!-- swap this span for: <a class="credit" href="https://www.instagram.com/HANDLE/" target="_blank" rel="noopener noreferrer">@HANDLE</a> -->
+              <span class="credit">[ @handle ]</span>
+              <span class="label">07</span>
+            </div>
+            <div class="jgrid" style="--cols:4">
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jules/full/jules-01.jpg" data-caption="Jules 01"><img src="assets/img/gallery/motorsports/stills/jules/thumb/jules-01.jpg" width="1500" height="2000" alt="Jules, frame 1" loading="lazy" decoding="async"><span class="tile__cap">Jules 01</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jules/full/jules-02.jpg" data-caption="Jules 02"><img src="assets/img/gallery/motorsports/stills/jules/thumb/jules-02.jpg" width="1500" height="2000" alt="Jules, frame 2" loading="lazy" decoding="async"><span class="tile__cap">Jules 02</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jules/full/jules-03.jpg" data-caption="Jules 03"><img src="assets/img/gallery/motorsports/stills/jules/thumb/jules-03.jpg" width="1500" height="2000" alt="Jules, frame 3" loading="lazy" decoding="async"><span class="tile__cap">Jules 03</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jules/full/jules-04.jpg" data-caption="Jules 04"><img src="assets/img/gallery/motorsports/stills/jules/thumb/jules-04.jpg" width="1500" height="2000" alt="Jules, frame 4" loading="lazy" decoding="async"><span class="tile__cap">Jules 04</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jules/full/jules-05.jpg" data-caption="Jules 05"><img src="assets/img/gallery/motorsports/stills/jules/thumb/jules-05.jpg" width="1500" height="2000" alt="Jules, frame 5" loading="lazy" decoding="async"><span class="tile__cap">Jules 05</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jules/full/jules-06.jpg" data-caption="Jules 06"><img src="assets/img/gallery/motorsports/stills/jules/thumb/jules-06.jpg" width="1500" height="2000" alt="Jules, frame 6" loading="lazy" decoding="async"><span class="tile__cap">Jules 06</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/jules/full/jules-07.jpg" data-caption="Jules 07"><img src="assets/img/gallery/motorsports/stills/jules/thumb/jules-07.jpg" width="1500" height="2000" alt="Jules, frame 7" loading="lazy" decoding="async"><span class="tile__cap">Jules 07</span></button>
+            </div>
+          </section>
+          <section class="album">
+            <div class="album__head">
+              <h3>Maha</h3>
+              <!-- swap this span for: <a class="credit" href="https://www.instagram.com/HANDLE/" target="_blank" rel="noopener noreferrer">@HANDLE</a> -->
+              <span class="credit">[ @handle ]</span>
+              <span class="label">07</span>
+            </div>
+            <div class="jgrid" style="--cols:4">
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/maha/full/maha-01.jpg" data-caption="Maha 01"><img src="assets/img/gallery/motorsports/stills/maha/thumb/maha-01.jpg" width="1333" height="2000" alt="Maha, frame 1" loading="lazy" decoding="async"><span class="tile__cap">Maha 01</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/maha/full/maha-02.jpg" data-caption="Maha 02"><img src="assets/img/gallery/motorsports/stills/maha/thumb/maha-02.jpg" width="1333" height="2000" alt="Maha, frame 2" loading="lazy" decoding="async"><span class="tile__cap">Maha 02</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/maha/full/maha-03.jpg" data-caption="Maha 03"><img src="assets/img/gallery/motorsports/stills/maha/thumb/maha-03.jpg" width="1333" height="2000" alt="Maha, frame 3" loading="lazy" decoding="async"><span class="tile__cap">Maha 03</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/maha/full/maha-04.jpg" data-caption="Maha 04"><img src="assets/img/gallery/motorsports/stills/maha/thumb/maha-04.jpg" width="1333" height="2000" alt="Maha, frame 4" loading="lazy" decoding="async"><span class="tile__cap">Maha 04</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/maha/full/maha-05.jpg" data-caption="Maha 05"><img src="assets/img/gallery/motorsports/stills/maha/thumb/maha-05.jpg" width="1333" height="2000" alt="Maha, frame 5" loading="lazy" decoding="async"><span class="tile__cap">Maha 05</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/maha/full/maha-06.jpg" data-caption="Maha 06"><img src="assets/img/gallery/motorsports/stills/maha/thumb/maha-06.jpg" width="1333" height="2000" alt="Maha, frame 6" loading="lazy" decoding="async"><span class="tile__cap">Maha 06</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/maha/full/maha-07.jpg" data-caption="Maha 07"><img src="assets/img/gallery/motorsports/stills/maha/thumb/maha-07.jpg" width="1333" height="2000" alt="Maha, frame 7" loading="lazy" decoding="async"><span class="tile__cap">Maha 07</span></button>
+            </div>
+          </section>
+          <section class="album">
+            <div class="album__head">
+              <h3>Mahaday</h3>
+              <!-- swap this span for: <a class="credit" href="https://www.instagram.com/HANDLE/" target="_blank" rel="noopener noreferrer">@HANDLE</a> -->
+              <span class="credit">[ @handle ]</span>
+              <span class="label">08</span>
+            </div>
+            <div class="jgrid" style="--cols:4">
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/mahaday/full/mahaday-01.jpg" data-caption="Mahaday 01"><img src="assets/img/gallery/motorsports/stills/mahaday/thumb/mahaday-01.jpg" width="2000" height="1333" alt="Mahaday, frame 1" loading="lazy" decoding="async"><span class="tile__cap">Mahaday 01</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/mahaday/full/mahaday-02.jpg" data-caption="Mahaday 02"><img src="assets/img/gallery/motorsports/stills/mahaday/thumb/mahaday-02.jpg" width="1333" height="2000" alt="Mahaday, frame 2" loading="lazy" decoding="async"><span class="tile__cap">Mahaday 02</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/mahaday/full/mahaday-03.jpg" data-caption="Mahaday 03"><img src="assets/img/gallery/motorsports/stills/mahaday/thumb/mahaday-03.jpg" width="1333" height="2000" alt="Mahaday, frame 3" loading="lazy" decoding="async"><span class="tile__cap">Mahaday 03</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/mahaday/full/mahaday-04.jpg" data-caption="Mahaday 04"><img src="assets/img/gallery/motorsports/stills/mahaday/thumb/mahaday-04.jpg" width="1333" height="2000" alt="Mahaday, frame 4" loading="lazy" decoding="async"><span class="tile__cap">Mahaday 04</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/mahaday/full/mahaday-05.jpg" data-caption="Mahaday 05"><img src="assets/img/gallery/motorsports/stills/mahaday/thumb/mahaday-05.jpg" width="1333" height="2000" alt="Mahaday, frame 5" loading="lazy" decoding="async"><span class="tile__cap">Mahaday 05</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/mahaday/full/mahaday-06.jpg" data-caption="Mahaday 06"><img src="assets/img/gallery/motorsports/stills/mahaday/thumb/mahaday-06.jpg" width="1333" height="2000" alt="Mahaday, frame 6" loading="lazy" decoding="async"><span class="tile__cap">Mahaday 06</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/mahaday/full/mahaday-07.jpg" data-caption="Mahaday 07"><img src="assets/img/gallery/motorsports/stills/mahaday/thumb/mahaday-07.jpg" width="1333" height="2000" alt="Mahaday, frame 7" loading="lazy" decoding="async"><span class="tile__cap">Mahaday 07</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/mahaday/full/mahaday-08.jpg" data-caption="Mahaday 08"><img src="assets/img/gallery/motorsports/stills/mahaday/thumb/mahaday-08.jpg" width="2000" height="1333" alt="Mahaday, frame 8" loading="lazy" decoding="async"><span class="tile__cap">Mahaday 08</span></button>
+            </div>
+          </section>
+          <section class="album">
+            <div class="album__head">
+              <h3>Paige</h3>
+              <!-- swap this span for: <a class="credit" href="https://www.instagram.com/HANDLE/" target="_blank" rel="noopener noreferrer">@HANDLE</a> -->
+              <span class="credit">[ @handle ]</span>
+              <span class="label">06</span>
+            </div>
+            <div class="jgrid" style="--cols:3">
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/paige/full/paige-01.jpg" data-caption="Paige 01"><img src="assets/img/gallery/motorsports/stills/paige/thumb/paige-01.jpg" width="2000" height="1333" alt="Paige, frame 1" loading="lazy" decoding="async"><span class="tile__cap">Paige 01</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/paige/full/paige-02.jpg" data-caption="Paige 02"><img src="assets/img/gallery/motorsports/stills/paige/thumb/paige-02.jpg" width="2000" height="1333" alt="Paige, frame 2" loading="lazy" decoding="async"><span class="tile__cap">Paige 02</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/paige/full/paige-03.jpg" data-caption="Paige 03"><img src="assets/img/gallery/motorsports/stills/paige/thumb/paige-03.jpg" width="1333" height="2000" alt="Paige, frame 3" loading="lazy" decoding="async"><span class="tile__cap">Paige 03</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/paige/full/paige-04.jpg" data-caption="Paige 04"><img src="assets/img/gallery/motorsports/stills/paige/thumb/paige-04.jpg" width="1333" height="2000" alt="Paige, frame 4" loading="lazy" decoding="async"><span class="tile__cap">Paige 04</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/paige/full/paige-05.jpg" data-caption="Paige 05"><img src="assets/img/gallery/motorsports/stills/paige/thumb/paige-05.jpg" width="2000" height="1333" alt="Paige, frame 5" loading="lazy" decoding="async"><span class="tile__cap">Paige 05</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/paige/full/paige-06.jpg" data-caption="Paige 06"><img src="assets/img/gallery/motorsports/stills/paige/thumb/paige-06.jpg" width="1333" height="2000" alt="Paige, frame 6" loading="lazy" decoding="async"><span class="tile__cap">Paige 06</span></button>
+            </div>
+          </section>
+          <section class="album">
+            <div class="album__head">
+              <h3>Stang</h3>
+              <!-- swap this span for: <a class="credit" href="https://www.instagram.com/HANDLE/" target="_blank" rel="noopener noreferrer">@HANDLE</a> -->
+              <span class="credit">[ @handle ]</span>
+              <span class="label">06</span>
+            </div>
+            <div class="jgrid" style="--cols:3">
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/stang/full/stang-01.jpg" data-caption="Stang 01"><img src="assets/img/gallery/motorsports/stills/stang/thumb/stang-01.jpg" width="2000" height="1333" alt="Stang, frame 1" loading="lazy" decoding="async"><span class="tile__cap">Stang 01</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/stang/full/stang-02.jpg" data-caption="Stang 02"><img src="assets/img/gallery/motorsports/stills/stang/thumb/stang-02.jpg" width="1333" height="2000" alt="Stang, frame 2" loading="lazy" decoding="async"><span class="tile__cap">Stang 02</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/stang/full/stang-03.jpg" data-caption="Stang 03"><img src="assets/img/gallery/motorsports/stills/stang/thumb/stang-03.jpg" width="1334" height="2000" alt="Stang, frame 3" loading="lazy" decoding="async"><span class="tile__cap">Stang 03</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/stang/full/stang-04.jpg" data-caption="Stang 04"><img src="assets/img/gallery/motorsports/stills/stang/thumb/stang-04.jpg" width="1333" height="2000" alt="Stang, frame 4" loading="lazy" decoding="async"><span class="tile__cap">Stang 04</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/stang/full/stang-05.jpg" data-caption="Stang 05"><img src="assets/img/gallery/motorsports/stills/stang/thumb/stang-05.jpg" width="1333" height="2000" alt="Stang, frame 5" loading="lazy" decoding="async"><span class="tile__cap">Stang 05</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/stang/full/stang-06.jpg" data-caption="Stang 06"><img src="assets/img/gallery/motorsports/stills/stang/thumb/stang-06.jpg" width="2000" height="1333" alt="Stang, frame 6" loading="lazy" decoding="async"><span class="tile__cap">Stang 06</span></button>
+            </div>
+          </section>
+          <section class="album">
+            <div class="album__head">
+              <h3>VPwraps</h3>
+              <!-- swap this span for: <a class="credit" href="https://www.instagram.com/HANDLE/" target="_blank" rel="noopener noreferrer">@HANDLE</a> -->
+              <span class="credit">[ @handle ]</span>
+              <span class="label">09</span>
+            </div>
+            <div class="jgrid" style="--cols:3">
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/vpwraps/full/vpwraps-01.jpg" data-caption="VPwraps 01"><img src="assets/img/gallery/motorsports/stills/vpwraps/thumb/vpwraps-01.jpg" width="1500" height="2000" alt="VPwraps, frame 1" loading="lazy" decoding="async"><span class="tile__cap">VPwraps 01</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/vpwraps/full/vpwraps-02.jpg" data-caption="VPwraps 02"><img src="assets/img/gallery/motorsports/stills/vpwraps/thumb/vpwraps-02.jpg" width="1500" height="2000" alt="VPwraps, frame 2" loading="lazy" decoding="async"><span class="tile__cap">VPwraps 02</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/vpwraps/full/vpwraps-03.jpg" data-caption="VPwraps 03"><img src="assets/img/gallery/motorsports/stills/vpwraps/thumb/vpwraps-03.jpg" width="1500" height="2000" alt="VPwraps, frame 3" loading="lazy" decoding="async"><span class="tile__cap">VPwraps 03</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/vpwraps/full/vpwraps-04.jpg" data-caption="VPwraps 04"><img src="assets/img/gallery/motorsports/stills/vpwraps/thumb/vpwraps-04.jpg" width="1500" height="2000" alt="VPwraps, frame 4" loading="lazy" decoding="async"><span class="tile__cap">VPwraps 04</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/vpwraps/full/vpwraps-05.jpg" data-caption="VPwraps 05"><img src="assets/img/gallery/motorsports/stills/vpwraps/thumb/vpwraps-05.jpg" width="1500" height="2000" alt="VPwraps, frame 5" loading="lazy" decoding="async"><span class="tile__cap">VPwraps 05</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/vpwraps/full/vpwraps-06.jpg" data-caption="VPwraps 06"><img src="assets/img/gallery/motorsports/stills/vpwraps/thumb/vpwraps-06.jpg" width="1500" height="2000" alt="VPwraps, frame 6" loading="lazy" decoding="async"><span class="tile__cap">VPwraps 06</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/vpwraps/full/vpwraps-07.jpg" data-caption="VPwraps 07"><img src="assets/img/gallery/motorsports/stills/vpwraps/thumb/vpwraps-07.jpg" width="1500" height="2000" alt="VPwraps, frame 7" loading="lazy" decoding="async"><span class="tile__cap">VPwraps 07</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/vpwraps/full/vpwraps-08.jpg" data-caption="VPwraps 08"><img src="assets/img/gallery/motorsports/stills/vpwraps/thumb/vpwraps-08.jpg" width="1500" height="2000" alt="VPwraps, frame 8" loading="lazy" decoding="async"><span class="tile__cap">VPwraps 08</span></button>
+              <button class="tile" type="button" data-full="assets/img/gallery/motorsports/stills/vpwraps/full/vpwraps-09.jpg" data-caption="VPwraps 09"><img src="assets/img/gallery/motorsports/stills/vpwraps/thumb/vpwraps-09.jpg" width="1500" height="2000" alt="VPwraps, frame 9" loading="lazy" decoding="async"><span class="tile__cap">VPwraps 09</span></button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="tabs__panel" id="panel-rollers" role="tabpanel" aria-labelledby="tab-rollers" hidden>
+        <div class="jgrid">
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-01.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-01.jpg" width="1623" height="913" alt="Rider, frame 1" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-02.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-02.jpg" width="1623" height="913" alt="Rider, frame 2" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-03.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-03.jpg" width="1623" height="913" alt="Rider, frame 3" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-04.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-04.jpg" width="1920" height="1080" alt="Rider, frame 4" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-05.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-05.jpg" width="1333" height="2000" alt="Rider, frame 5" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-06.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-06.jpg" width="2000" height="1333" alt="Rider, frame 6" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-07.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-07.jpg" width="2000" height="1333" alt="Rider, frame 7" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-08.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-08.jpg" width="2000" height="1500" alt="Rider, frame 8" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-09.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-09.jpg" width="1333" height="2000" alt="Rider, frame 9" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-10.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-10.jpg" width="2000" height="1334" alt="Rider, frame 10" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-11.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-11.jpg" width="2000" height="1333" alt="Rider, frame 11" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-12.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-12.jpg" width="2000" height="1333" alt="Rider, frame 12" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-13.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-13.jpg" width="2000" height="1333" alt="Rider, frame 13" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-14.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-14.jpg" width="2000" height="1333" alt="Rider, frame 14" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-15.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-15.jpg" width="1333" height="2000" alt="Rider, frame 15" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-16.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-16.jpg" width="1333" height="2000" alt="Rider, frame 16" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-17.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-17.jpg" width="1333" height="2000" alt="Rider, frame 17" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-18.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-18.jpg" width="1333" height="2000" alt="Rider, frame 18" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-19.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-19.jpg" width="1333" height="2000" alt="Rider, frame 19" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-20.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-20.jpg" width="1333" height="2000" alt="Rider, frame 20" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-21.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-21.jpg" width="1334" height="2000" alt="Rider, frame 21" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-22.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-22.jpg" width="1333" height="2000" alt="Rider, frame 22" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-23.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-23.jpg" width="1333" height="2000" alt="Rider, frame 23" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-24.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-24.jpg" width="1333" height="2000" alt="Rider, frame 24" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-25.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-25.jpg" width="1333" height="2000" alt="Rider, frame 25" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-26.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-26.jpg" width="1333" height="2000" alt="Rider, frame 26" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <button class="tile" type="button" data-full="assets/img/gallery/motorsports/rollers/full/rollers-27.jpg" data-caption="[ rider, place ]"><img src="assets/img/gallery/motorsports/rollers/thumb/rollers-27.jpg" width="1333" height="2000" alt="Rider, frame 27" loading="lazy" decoding="async"><span class="tile__cap">[ rider, place ]</span></button>
+          <i class="jfill" aria-hidden="true"></i><i class="jfill" aria-hidden="true"></i><i class="jfill" aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="personal" data-behavior="gallery" aria-label="Personal">
+  <div class="view__bar">
+    <a class="back" href="#">Back</a>
+    <h2>Personal</h2>
+    <span class="label">00 frames</span>
+  </div>
+  <div class="view__body wrap">
+    <p class="label">[ No frames here yet. Drop them in assets/img/gallery/personal/ and rebuild. ]</p>
+  </div>
+</section>
+
+<section class="view" id="videography" data-behavior="films" aria-label="Videography">
+  <div class="view__bar">
+    <a class="back" href="#">Back</a>
+    <h2>Videography</h2>
+    <span class="label">12 films</span>
+  </div>
+  <div class="view__body wrap">
+    <div class="films">
+      <button class="tile film" type="button" data-film="assets/video/work/the-light-burn-dimmer.mp4" data-poster="assets/video/work/poster/the-light-burn-dimmer.jpg" data-name="The Lights Burn Dimmer" data-len="0:25"><img src="assets/video/work/poster/the-light-burn-dimmer.jpg" width="1280" height="720" alt="Still from The Lights Burn Dimmer" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">The Lights Burn Dimmer</span><span class="film__len">0:25</span></span></button>
+      <button class="tile film" type="button" data-film="assets/video/work/copy-8648b35c-f111-4355-8543-dfcf83602382.mp4" data-poster="assets/video/work/poster/copy-8648b35c-f111-4355-8543-dfcf83602382.jpg" data-name="Peace" data-len="0:35"><img src="assets/video/work/poster/copy-8648b35c-f111-4355-8543-dfcf83602382.jpg" width="1280" height="720" alt="Still from Peace" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">Peace</span><span class="film__len">0:35</span></span></button>
+      <button class="tile film" type="button" data-film="assets/video/work/6e1b7639bf64417a9cf935c15fabad44.mp4" data-poster="assets/video/work/poster/6e1b7639bf64417a9cf935c15fabad44.jpg" data-name="Dreams" data-len="0:13"><img src="assets/video/work/poster/6e1b7639bf64417a9cf935c15fabad44.jpg" width="1280" height="720" alt="Still from Dreams" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">Dreams</span><span class="film__len">0:13</span></span></button>
+      <button class="tile film" type="button" data-film="assets/video/work/mc3.mp4" data-poster="assets/video/work/poster/mc3.jpg" data-name="Minecraft" data-len="0:27"><img src="assets/video/work/poster/mc3.jpg" width="1280" height="720" alt="Still from Minecraft" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">Minecraft</span><span class="film__len">0:27</span></span></button>
+      <button class="tile film" type="button" data-film="assets/video/work/tell-my-mother-im-sorry.mp4" data-poster="assets/video/work/poster/tell-my-mother-im-sorry.jpg" data-name="Tell My Mother I'm Sorry" data-len="0:20"><img src="assets/video/work/poster/tell-my-mother-im-sorry.jpg" width="1280" height="720" alt="Still from Tell My Mother I'm Sorry" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">Tell My Mother I'm Sorry</span><span class="film__len">0:20</span></span></button>
+      <button class="tile film" type="button" data-film="assets/video/work/test2.mp4" data-poster="assets/video/work/poster/test2.jpg" data-name="Hometown" data-len="0:20"><img src="assets/video/work/poster/test2.jpg" width="1280" height="720" alt="Still from Hometown" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">Hometown</span><span class="film__len">0:20</span></span></button>
+      <button class="tile film" type="button" data-film="assets/video/work/mines.mp4" data-poster="assets/video/work/poster/mines.jpg" data-name="Mines" data-len="0:24"><img src="assets/video/work/poster/mines.jpg" width="1280" height="720" alt="Still from Mines" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">Mines</span><span class="film__len">0:24</span></span></button>
+      <button class="tile film" type="button" data-film="assets/video/work/a5df8969cfc24f0eaab3b97e0d838a9b.mp4" data-poster="assets/video/work/poster/a5df8969cfc24f0eaab3b97e0d838a9b.jpg" data-name="Yearn" data-len="0:44"><img src="assets/video/work/poster/a5df8969cfc24f0eaab3b97e0d838a9b.jpg" width="1280" height="720" alt="Still from Yearn" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">Yearn</span><span class="film__len">0:44</span></span></button>
+      <button class="tile film" type="button" data-film="assets/video/work/ba89cf37a5f440dab6321a420e399979.mp4" data-poster="assets/video/work/poster/ba89cf37a5f440dab6321a420e399979.jpg" data-name="Legendary Lovers" data-len="0:15"><img src="assets/video/work/poster/ba89cf37a5f440dab6321a420e399979.jpg" width="1280" height="720" alt="Still from Legendary Lovers" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">Legendary Lovers</span><span class="film__len">0:15</span></span></button>
+      <button class="tile film" type="button" data-film="assets/video/work/honorable.mp4" data-poster="assets/video/work/poster/honorable.jpg" data-name="Honorable" data-len="0:31"><img src="assets/video/work/poster/honorable.jpg" width="1280" height="720" alt="Still from Honorable" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">Honorable</span><span class="film__len">0:31</span></span></button>
+      <button class="tile film" type="button" data-film="assets/video/work/maha.mp4" data-poster="assets/video/work/poster/maha.jpg" data-name="Maha" data-len="0:18"><img src="assets/video/work/poster/maha.jpg" width="720" height="1280" alt="Still from Maha" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">Maha</span><span class="film__len">0:18</span></span></button>
+      <button class="tile film" type="button" data-film="assets/video/work/maxim2.mp4" data-poster="assets/video/work/poster/maxim2.jpg" data-name="Maxim2" data-len="0:25"><img src="assets/video/work/poster/maxim2.jpg" width="1280" height="720" alt="Still from Maxim2" loading="lazy" decoding="async"><span class="film__play" aria-hidden="true"></span><span class="film__meta"><span class="film__name">Maxim2</span><span class="film__len">0:25</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- VIEWS:END -->
+
+<!-- The film player. One <video> shared by every tile; its source is
+     attached on open and removed on close. -->
+<dialog class="vb" aria-label="Film">
+  <video class="vb__v" controls playsinline preload="metadata"></video>
+  <div class="vb__bar">
+    <span class="vb__name"></span>
+    <span class="label vb__len"></span>
+    <button class="step vb__close" type="button" aria-label="Close">&times;</button>
+  </div>
+</dialog>
+
+<!-- The only place a full-resolution photograph is ever requested. -->
+<dialog class="lb" aria-label="Photograph">
+  <div class="lb__media"></div>
+  <div class="lb__bar">
+    <button class="step" type="button" data-lb="-1" aria-label="Previous photograph">&larr;</button>
+    <button class="step" type="button" data-lb="1" aria-label="Next photograph">&rarr;</button>
+    <p class="lb__cap label"></p>
+    <a class="credit lb__credit" hidden target="_blank" rel="noopener noreferrer"></a>
+    <span class="label lb__count"></span>
+    <button class="step lb__close" type="button" aria-label="Close">&times;</button>
+  </div>
+</dialog>
+
+</body>
+</html>

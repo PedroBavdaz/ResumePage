@@ -1,0 +1,21 @@
+# Display titles for the Videography section.
+#
+#     <slug> = <title>
+#
+# Read by tools\build-photography.ps1. A film with no line here falls back
+# to a title derived from its filename, so this file only needs the ones
+# where the filename is wrong or meaningless.
+#
+# Slugs come from assets\video\work\manifest.json.
+
+6e1b7639bf64417a9cf935c15fabad44          = Dreams
+a5df8969cfc24f0eaab3b97e0d838a9b          = Yearn
+ba89cf37a5f440dab6321a420e399979          = Legendary Lovers
+copy-8648b35c-f111-4355-8543-dfcf83602382 = Peace
+
+mc3                     = Minecraft
+test2                   = Hometown
+the-light-burn-dimmer   = The Lights Burn Dimmer
+tell-my-mother-im-sorry = Tell My Mother I'm Sorry
+
+# honorable, mines, maha and maxim2 keep their filename titles.
